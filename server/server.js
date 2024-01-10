@@ -5,7 +5,9 @@ require('dotenv').config()
 const bodyparser = require('body-parser')
 const userRouter = require('./Routes/userRouter')
 const recruiterRouter = require('./Routes/recruiterRouter')
-
+const authRouter = require('./Routes/authRouter')
+const session = require('express-session')
+const passport = require('./Middleware/passportConfig')
 
 //connect to mongodb atlas
 mongoose.connect(process.env.MONGODB_URI)
@@ -14,10 +16,19 @@ mongoose.connect(process.env.MONGODB_URI)
 
 //middlewares
 app.use(bodyparser.json())
+app.use(bodyparser.urlencoded({ extended: true }))
 
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: true,
+}))
 
+app.use(passport.initialize())
+app.use(passport.session())
 //routes
 app.use('/users', userRouter)
+app.use('/', authRouter)
 app.use('/recruiters', recruiterRouter)
 
 
