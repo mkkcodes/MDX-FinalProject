@@ -1,11 +1,10 @@
 const mongoose = require('mongoose')
+const bcrypt = require('bcryptjs');
+
 
 //create user schema
 const userSchema = new mongoose.Schema({
-    name: {
-        type: String,
-        required: [true, 'Name is required']
-    },
+    name: String,
     email: {
         type: String,
         required: [true, 'Email is required']
@@ -13,8 +12,57 @@ const userSchema = new mongoose.Schema({
     password: {
         type: String,
         required: [true, 'Password is required']
+    },
+    image: String,
+    points: {
+        type: Number,
+        default: 0
+    },
+    badges: [
+        {
+            badgeID: mongoose.Schema.Types.ObjectId,
+            name: String,
+            description: String,
+            dateEarned: Date,
+        }
+    ],
+    challenges: [
+        {
+            challengeID: mongoose.Schema.Types.ObjectId,
+            name: String,
+            description: String,
+            progressStatus: Number,
+            completionDate: Number,
+        }
+    ],
+    resumes: [
+        {
+            resumeID: mongoose.Schema.Types.ObjectId,
+            resumeFile: String,
+            dateUploaded: Date,
+        }
+    ]
+})
+
+
+userSchema.pre('save', async function (next) {
+    try {
+        const salt = await bcrypt.genSalt(10);
+        const hashedPassword = await bcrypt.hash(this.password, salt);
+        this.password = hashedPassword;
+        next();
+    } catch (error) {
+        next(error);
     }
 })
+
+userSchema.methods.matchPassword = async function (enteredPassword) {
+    try {
+        return await bcrypt.compare(enteredPassword, this.password);
+    } catch (error) {
+        throw new Error(error);
+    }
+};
 
 const User = mongoose.model('User', userSchema)
 
