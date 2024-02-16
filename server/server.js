@@ -8,6 +8,7 @@ const recruiterRouter = require('./Routes/recruiterRouter')
 const authRouter = require('./Routes/authRouter')
 const session = require('express-session')
 const passport = require('./Middleware/passportConfig')
+const cors = require('cors')
 
 //connect to mongodb atlas
 mongoose.connect(process.env.MONGODB_URI)
@@ -17,6 +18,11 @@ mongoose.connect(process.env.MONGODB_URI)
 //middlewares
 app.use(bodyparser.json())
 app.use(bodyparser.urlencoded({ extended: true }))
+
+app.use(cors({
+    origin: "http://localhost:5173",
+    credentials: true
+}))
 
 app.use(session({
     secret: process.env.SESSION_SECRET,

@@ -5,6 +5,7 @@ const jobApplicationSchema = new mongoose.Schema({
     jobID: mongoose.Schema.Types.ObjectId,
     applicantID: mongoose.Schema.Types.ObjectId,
     status: String,
+    message: String,
     resume: String,
 })
 
