@@ -6,8 +6,11 @@ const { copy } = require('./userRouter')
 
 //GET route to get all the badges
 router.get('/badges', async (req, res) => {
-    const badges = await Badge.find()
-    res.status(200).json(badges)
+    res.json({
+        message: 'Secure User',
+        user: req.user,
+        token: req.query.secret_token
+    })
 })
 
 //GET route to get all the challenges
@@ -43,3 +46,5 @@ router.get('/challenges/:challengeId', async (req, res) => {
         res.status(500).json({ message: error.message })
     }
 })
+
+module.exports = router

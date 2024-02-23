@@ -41,10 +41,10 @@ passport.use(
         async (email, password, done) => {
             try {
                 const user = await User.findOne({ email: email });
-                if (!user) return done(null, false);
+                if (!user) return done(null, false, { message: "Invalid email" });
                 const isMatch = await user.matchPassword(password);
                 if (!isMatch)
-                    return done(null, false);
+                    return done(null, false, { message: "Invalid email or password" });
                 // if passwords match return user
                 return done(null, user);
             } catch (error) {
@@ -115,15 +115,35 @@ passport.deserializeUser(async function (serialized, done) {
         let user
         if (type === 'user') {
             user = await User.findById(id).exec()
+            done(null, { ...user._doc, id: user.id, type: 'user' })
         } else if (type === 'recruiter') {
             user = await Recruiter.findById(id).exec()
+            done(null, { ...user._doc, id: user.id, type: 'recruiter' })
         } else {
             return done(new Error('Invalid user type'), null)
         }
-        done(null, user)
     } catch (error) {
         done(error, null)
     }
 });
+
+// const JWTStrategy = require('passport-jwt').Strategy
+// const ExtractJWT = require('passport-jwt').ExtractJwt
+
+// passport.use(
+//     new JWTStrategy(
+//         {
+//             secretOrKey: process.env.JWT_SECRET,
+//             jwtFromRequest: ExtractJWT.fromAuthHeaderAsBearerToken()
+//         },
+//         async (token, done) => {
+//             try {
+//                 return done(null, token.user);
+//             } catch (error) {
+//                 done(error);
+//             }
+//         }
+//     )
+// );
 
 module.exports = passport

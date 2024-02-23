@@ -5,24 +5,24 @@ import JLogin from './pages/jobseeker/login.jsx';
 import RLogin from './pages/recruiter/login.jsx';
 import Navigation from './components/Navigation/index.jsx';
 import { useState } from 'react';
+import PrivateRoute from './utils/PrivateRoute.jsx';
+import Landing from './pages/Landing.jsx';
+import RecruiterPrivateRoute from './utils/RecruiterPrivateRoute.jsx';
 
 const App = () => {
-    //TODO: Retrieve from local storage
-    const [isAuthenticated, setIsAuthenticated] = useState(false)
-
-
 
     return (
         <>
             <Navigation />
             <Routes>
-                <Route path="/jobseeker">
+                <Route path="/" element={<Landing />} />
+                <Route path="/jobseeker" element={<PrivateRoute />}>
                     <Route path="" element={<JHome />} />
-                    <Route path="login" element={<JLogin />} />
                 </Route>
-                <Route path="/recruiter">
+                <Route path="/jobseeker/login" element={<JLogin />} />
+                <Route path="/recruiter/login" element={<RLogin />} />
+                <Route path="/recruiter" element={<RecruiterPrivateRoute />}>
                     <Route path="" element={<RHome />} />
-                    <Route path="login" element={<RLogin />} />
                 </Route>
             </Routes>
         </>

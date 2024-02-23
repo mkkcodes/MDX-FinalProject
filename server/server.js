@@ -6,6 +6,7 @@ const bodyparser = require('body-parser')
 const userRouter = require('./Routes/userRouter')
 const recruiterRouter = require('./Routes/recruiterRouter')
 const authRouter = require('./Routes/authRouter')
+const gamificationRouter = require('./Routes/gamificationRouter')
 const session = require('express-session')
 const passport = require('./Middleware/passportConfig')
 const cors = require('cors')
@@ -36,7 +37,12 @@ app.use(passport.session())
 app.use('/users', userRouter)
 app.use('/', authRouter)
 app.use('/recruiters', recruiterRouter)
+// app.use('/', passport.authenticate('jwt', { session: false }), gamificationRouter);
 
+app.use(function (err, req, res, next) {
+    res.status(err.status || 500);
+    res.json({ error: err });
+});
 
 //server listen
 app.listen(5000, () => {

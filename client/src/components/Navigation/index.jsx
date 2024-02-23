@@ -3,22 +3,26 @@ import { Link } from 'react-router-dom'
 import { AuthContext } from '../../context/authContext';
 
 const Navigation = () => {
-    const { isAuthenticated } = useContext(AuthContext)
+    const { logout, isAuthenticated, userType } = useContext(AuthContext)
+
     return (
         <>
             <nav>
                 <ul>
                     <li>
+                        <Link to="/">Home</Link>
+                    </li>
+                    <li>
                         <Link to="/jobseeker">Jobseeker</Link>
                     </li>
                     <li>
-                        {isAuthenticated ? <Link to="/jobseeker/logout">Logout</Link> : <Link to="/jobseeker/login">Login</Link>}
+                        {isAuthenticated && userType === 'user' ? <button onClick={logout}>Logout</button> : <Link to="/jobseeker/login">Login</Link>}
                     </li>
                     <li>
                         <Link to="/recruiter">Recruiter</Link>
                     </li>
                     <li>
-                        <Link to="/recruiter/login">Login</Link>
+                        {isAuthenticated && userType === 'recruiter' ? <button onClick={logout}>Logout</button> : <Link to="/recruiter/login">Login</Link>}
                     </li>
                 </ul>
             </nav>
