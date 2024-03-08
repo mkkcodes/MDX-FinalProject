@@ -4,7 +4,7 @@ import { AuthContext } from '../context/authContext'
 
 const PrivateRoute = () => {
     const { isAuthenticated, userType } = useContext(AuthContext)
-    return isAuthenticated && userType === 'user' ? <Outlet /> : <Navigate to="/jobseeker/login" />
+    return isAuthenticated && userType === 'user' ? <Outlet /> : <Navigate to="/jobseeker/login" replace />
 }
 
 export default PrivateRoute

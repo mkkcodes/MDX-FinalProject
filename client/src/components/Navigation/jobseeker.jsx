@@ -1,0 +1,26 @@
+import { useContext } from 'react';
+import { Link } from 'react-router-dom'
+import { AuthContext } from '../../context/authContext';
+
+const Navigation = () => {
+    const { logout } = useContext(AuthContext)
+
+    return (
+        <>
+            <nav>
+                <ul>
+
+                    <li>
+                        <Link to="/jobseeker">Home</Link>
+                    </li>
+                    <li>
+                        <button onClick={logout}>Logout</button>
+                    </li>
+
+                </ul>
+            </nav>
+        </>
+    );
+}
+
+export default Navigation

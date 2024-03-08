@@ -1,12 +1,17 @@
-import { createContext, useEffect, useState } from 'react'
+import { createContext, useEffect, useContext, useMemo, useState } from 'react'
 import axios from 'axios'
+import { useNavigate } from 'react-router-dom'
 import Cookies from 'js-cookie'
+import { set } from 'react-hook-form'
 
 export const AuthContext = createContext()
 
 export const AuthContextProvider = ({ children }) => {
-    const [isAuthenticated, setIsAuthenticated] = useState(false)
-    const [userType, setUserType] = useState('')
+    //get the user type from the cookie
+    const [isAuthenticated, setIsAuthenticated] = useState(Cookies.get('userType') === 'user' || Cookies.get('userType') === 'recruiter' ? true : false)
+    const [userType, setUserType] = useState(Cookies.get('userType'))
+    const [user, setUser] = useState(Cookies.get('user'))
+    const navigate = useNavigate()
 
     useEffect(() => {
         if (Cookies.get('userType') === 'user') {
@@ -14,14 +19,14 @@ export const AuthContextProvider = ({ children }) => {
         } else if (Cookies.get('userType') === 'recruiter') {
             checkAuthenticatedRecruiter()
         }
-    }, [])
+    }, [userType, isAuthenticated])
 
     const checkAuthenticatedUser = async () => {
         await axios.get('http://localhost:5000/user/checkSession', { withCredentials: true }
         ).then((response) => {
             if (response.status === 200) {
-                Cookies.set('userType', response.data.type, { expires: 1 })
                 setUserType(response.data.type)
+                setUser(response.data.user)
                 setIsAuthenticated(true)
             }
         }).catch((error) => {
@@ -33,8 +38,8 @@ export const AuthContextProvider = ({ children }) => {
         await axios.get('http://localhost:5000/recruiter/checkSession', { withCredentials: true }
         ).then((response) => {
             if (response.status === 200) {
-                Cookies.set('userType', response.data.type, { expires: 1 })
                 setUserType(response.data.type)
+                setUser(response.data.user)
                 setIsAuthenticated(true)
             }
         }).catch((error) => {
@@ -53,6 +58,8 @@ export const AuthContextProvider = ({ children }) => {
                 Cookies.set('userType', response.data.type, { expires: 1 })
                 setUserType(response.data.type)
                 setIsAuthenticated(true)
+                setUser(response.data.user)
+                navigate('/jobseeker')
             }
         }).catch((error) => {
             setIsAuthenticated(false)
@@ -60,18 +67,19 @@ export const AuthContextProvider = ({ children }) => {
         })
     }
 
-    const register = async (e, name, email, password) => {
-        e.preventDefault()
+    const registerJobSeeker = async (data) => {
         await axios.post('http://localhost:5000/user/register', {
-            name: name,
-            email: email,
-            password: password
+            name: data.name,
+            email: data.email,
+            password: data.password
         }, { withCredentials: true }
         ).then((response) => {
             if (response.status === 200) {
                 Cookies.set('userType', response.data.type, { expires: 1 })
                 setUserType(response.data.type)
                 setIsAuthenticated(true)
+                setUser(response.data.user)
+                navigate('/jobseeker')
             }
         }).catch((error) => {
             setIsAuthenticated(false)
@@ -86,6 +94,7 @@ export const AuthContextProvider = ({ children }) => {
             setIsAuthenticated(false)
             setUserType('')
             Cookies.remove('userType')
+            navigate('/')
         }
     }
 
@@ -100,6 +109,8 @@ export const AuthContextProvider = ({ children }) => {
                 Cookies.set('userType', response.data.type, { expires: 1 })
                 setUserType(response.data.type)
                 setIsAuthenticated(true)
+                setUser(response.data.user)
+                navigate('/recruiter')
             }
         }).catch((error) => {
             setIsAuthenticated(false)
@@ -107,18 +118,20 @@ export const AuthContextProvider = ({ children }) => {
         })
     }
 
-    const registerRecruiter = async (e, name, email, password) => {
-        e.preventDefault()
+    const registerRecruiter = async (data) => {
+        // e.preventDefault()
         await axios.post('http://localhost:5000/recruiter/register', {
-            name: name,
-            email: email,
-            password: password
+            name: data.name,
+            email: data.email,
+            password: data.password
         }, { withCredentials: true }
         ).then((response) => {
             if (response.status === 200) {
                 Cookies.set('userType', response.data.type, { expires: 1 })
                 setUserType(response.data.type)
                 setIsAuthenticated(true)
+                setUser(response.data.user)
+                navigate('/recruiter')
             }
         }).catch((error) => {
             setIsAuthenticated(false)
@@ -136,12 +149,26 @@ export const AuthContextProvider = ({ children }) => {
         }
     }
 
+    const value = useMemo(() => {
+        return {
+            isAuthenticated,
+            userType,
+            loginRecruiter,
+            login,
+            registerJobSeeker,
+            registerRecruiter,
+            logout,
+            logoutRecruiter,
+        }
+    }, [isAuthenticated, userType])
+
     return (
-        <AuthContext.Provider value={{
-            checkAuthenticatedUser, checkAuthenticatedRecruiter, login, logout, register, isAuthenticated, setIsAuthenticated
-            , loginRecruiter, logoutRecruiter, registerRecruiter, userType
-        }}>
+        <AuthContext.Provider value={value}>
             {children}
         </AuthContext.Provider>
     )
+}
+
+export const useAuth = () => {
+    return useContext(AuthContext)
 }

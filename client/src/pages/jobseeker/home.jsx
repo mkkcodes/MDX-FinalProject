@@ -1,6 +1,11 @@
+import Navigation from "../../components/Navigation/jobseeker";
+import Jobs from "./job";
 const JHome = () => {
     return (
-        <h1>Jobseeker Home</h1>
+        <>
+            <Navigation />
+            <Jobs />
+        </>
     );
 }
 

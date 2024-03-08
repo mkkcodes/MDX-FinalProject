@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import { AuthContext } from "../context/authContext";
-import { Navigate } from "react-router-dom"
+import { Navigate, Outlet } from "react-router-dom"
 
 const RecruiterPrivateRoute = () => {
     const { isAuthenticated, userType } = useContext(AuthContext)
