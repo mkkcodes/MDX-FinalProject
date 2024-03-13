@@ -44,7 +44,7 @@ passport.use(
                 if (!user) return done(null, false, { message: "Invalid email" });
                 const isMatch = await user.matchPassword(password);
                 if (!isMatch)
-                    return done(null, false, { message: "Invalid email or password" });
+                    return done(null, false, { message: "Invalid email or password", status: 401 });
                 // if passwords match return user
                 return done(null, user);
             } catch (error) {
@@ -94,7 +94,7 @@ passport.use(
                 if (!user) return done(null, false);
                 const isMatch = await user.matchPassword(password);
                 if (!isMatch)
-                    return done(null, false);
+                    return done(null, false, { message: "Invalid email or password", status: 401 });
                 // if passwords match return user
                 return done(null, user);
             } catch (error) {

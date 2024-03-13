@@ -11,10 +11,12 @@ authRouter.post('/user/register', passport.authenticate('local-signup', { sessio
 
 })
 //POST route to login the user
-authRouter.post('/user/login', passport.authenticate('local', {
-    failureRedirect: '/login',
-}), (req, res) => {
-    res.status(200).json({ user: req.user.id, type: 'user' });
+authRouter.post('/user/login', passport.authenticate('local'), (req, res) => {
+    if (req.authInfo && req.authInfo.status === 401) {
+        res.status(401).send(req.authInfo.message);
+    } else {
+        res.status(200).json({ user: req.user.id, type: 'user' });
+    }
 });
 
 // authRouter.post('/user/login', async (req, res, next) => {
@@ -58,10 +60,12 @@ authRouter.post('/recruiter/register', passport.authenticate('local-recruiter-si
 })
 
 //POST route to login the recruiter
-authRouter.post('/recruiter/login', passport.authenticate('local-recruiter', {
-    failureRedirect: '/login',
-}), (req, res) => {
-    res.status(200).json({ user: req.user.id, type: 'recruiter' });
+authRouter.post('/recruiter/login', passport.authenticate('local-recruiter'), (req, res) => {
+    if (req.authInfo && req.authInfo.status === 401) {
+        res.status(401).send(req.authInfo.message);
+    } else {
+        res.status(200).json({ user: req.user.id, type: 'recruiter' });
+    }
 });
 
 //POST route to logout the recruiter

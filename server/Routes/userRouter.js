@@ -34,8 +34,8 @@ userRouter.put('/:id', upload.single('image'), async (req, res) => {
             }
         }
         user.name = req.body.name || user.name
-        user.email = req.body.email || user.email
-        user.password = req.body.password || user.password
+        user.email = user.email
+        user.password = user.password
         user.location = req.body.location || user.location
         user.description = req.body.description || user.description
         user.image = req.file.location || user.image
