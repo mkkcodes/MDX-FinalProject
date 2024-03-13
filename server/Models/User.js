@@ -13,7 +13,10 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: [true, 'Password is required']
     },
-    image: String,
+    image: {
+        type: String,
+        default: 'https://mdx-final-project.s3.eu-west-2.amazonaws.com/unnamed.png'
+    },
     points: {
         type: Number,
         default: 0

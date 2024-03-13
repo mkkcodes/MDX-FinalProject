@@ -14,7 +14,10 @@ const recruiterSchema = new mongoose.Schema({
     },
     location: String,
     description: String,
-    image: String,
+    image: {
+        type: String,
+        default: 'https://mdx-final-project.s3.eu-west-2.amazonaws.com/unnamed.png'
+    }
 })
 
 recruiterSchema.pre('save', async function (next) {
