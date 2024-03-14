@@ -13,6 +13,12 @@ const Navigation = () => {
                         <Link to="/recruiter">Home</Link>
                     </li>
                     <li>
+                        <Link to="/recruiter/my-jobs">Jobs</Link>
+                    </li>
+                    <li>
+                        <Link to="/recruiter/post-jobs">Post Jobs</Link>
+                    </li>
+                    <li>
                         <button onClick={logout}>Logout</button>
                     </li>
 

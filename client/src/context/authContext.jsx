@@ -56,6 +56,7 @@ export const AuthContextProvider = ({ children }) => {
         ).then((response) => {
             if (response.status === 200) {
                 Cookies.set('userType', response.data.type, { expires: 1 })
+                Cookies.set('user', response.data.user, { expires: 1 })
                 setUserType(response.data.type)
                 setIsAuthenticated(true)
                 setUser(response.data.user)
@@ -76,6 +77,7 @@ export const AuthContextProvider = ({ children }) => {
         ).then((response) => {
             if (response.status === 200) {
                 Cookies.set('userType', response.data.type, { expires: 1 })
+                Cookies.set('user', response.data.user, { expires: 1 })
                 setUserType(response.data.type)
                 setIsAuthenticated(true)
                 setUser(response.data.user)
@@ -107,6 +109,7 @@ export const AuthContextProvider = ({ children }) => {
         ).then((response) => {
             if (response.status === 200) {
                 Cookies.set('userType', response.data.type, { expires: 1 })
+                Cookies.set('user', response.data.user, { expires: 1 })
                 setUserType(response.data.type)
                 setIsAuthenticated(true)
                 setUser(response.data.user)
@@ -128,6 +131,7 @@ export const AuthContextProvider = ({ children }) => {
         ).then((response) => {
             if (response.status === 200) {
                 Cookies.set('userType', response.data.type, { expires: 1 })
+                Cookies.set('user', response.data.user, { expires: 1 })
                 setUserType(response.data.type)
                 setIsAuthenticated(true)
                 setUser(response.data.user)
@@ -152,6 +156,7 @@ export const AuthContextProvider = ({ children }) => {
     const value = useMemo(() => {
         return {
             isAuthenticated,
+            user,
             userType,
             loginRecruiter,
             login,

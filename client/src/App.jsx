@@ -8,6 +8,8 @@ import Landing from './pages/Landing.jsx'
 import RecruiterPrivateRoute from './utils/RecruiterPrivateRoute.jsx'
 import RRegister from './pages/recruiter/register.jsx'
 import JRegister from './pages/jobseeker/register.jsx'
+import Profile from './pages/jobseeker/profile.jsx'
+import PostJob from './pages/recruiter/postjob.jsx'
 
 
 const App = () => {
@@ -20,11 +22,13 @@ const App = () => {
                 <Route path="/jobseeker/register" element={<JRegister />} />
                 <Route path="/jobseeker" element={<PrivateRoute />}>
                     <Route path="" element={<JHome />} />
+                    <Route path="profile" element={<Profile />} />
                 </Route>
                 <Route path="/recruiter/login" element={<RLogin />} />
                 <Route path="/recruiter/register" element={<RRegister />} />
                 <Route path="/recruiter" element={<RecruiterPrivateRoute />}>
                     <Route path="" element={<RHome />} />
+                    <Route path="post-jobs" element={<PostJob />} />
                 </Route>
             </Routes>
         </>
