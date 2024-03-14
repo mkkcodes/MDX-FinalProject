@@ -13,7 +13,7 @@ userRouter.get('/', async (req, res) => {
 userRouter.get('/:userId', async (req, res) => {
     const { userId } = req.params
     try {
-        const user = await User.findById(userId)
+        const user = await User.findById(userId).select('-password')         //user will be returned without password
         if (!user) {
             return res.status(404).json({ message: 'User not found' })
         }
