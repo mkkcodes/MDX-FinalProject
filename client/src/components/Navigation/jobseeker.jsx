@@ -1,9 +1,9 @@
-import { useContext } from 'react';
 import { Link } from 'react-router-dom'
-import { AuthContext } from '../../context/authContext';
+import { useAuth } from '../../hooks/useAuth';
+
 
 const Navigation = () => {
-    const { logout } = useContext(AuthContext)
+    const { logout } = useAuth()
 
     return (
         <>

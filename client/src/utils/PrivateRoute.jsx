@@ -1,9 +1,8 @@
 import { Outlet, Navigate } from 'react-router-dom'
-import { useContext } from 'react'
-import { AuthContext } from '../context/authContext'
+import { useAuth } from '../hooks/useAuth'
 
 const PrivateRoute = () => {
-    const { isAuthenticated, userType } = useContext(AuthContext)
+    const { isAuthenticated, userType } = useAuth()
     return isAuthenticated && userType === 'user' ? <Outlet /> : <Navigate to="/jobseeker/login" replace />
 }
 

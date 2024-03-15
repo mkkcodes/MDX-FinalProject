@@ -10,13 +10,13 @@ const Jobs = () => {
             {error && <p>Error: {error.message}</p>}
             {data && (
                 <div>
-                    {data.map((job) => (
-                        <ul key={job.id}>
+                    {data.map((job, index) => (
+                        <ul key={index}>
                             <li>{job.title}</li>
                             <li>{parse(job.description)}</li>
                             <li>{job.location}</li>
-                            {job.tags.map((tag) => (
-                                <li key={tag}>{tag}</li>
+                            {job.tags.map((tag, index) => (
+                                <li key={index}>{tag}</li>
                             ))}
                         </ul>
                     ))}

@@ -1,10 +1,9 @@
-import { useContext } from "react"
-import { AuthContext } from "../../context/authContext"
+import { useAuth } from "../../hooks/useAuth"
 import { useForm } from "react-hook-form"
 
 const JRegister = () => {
     const { register, handleSubmit, formState: { errors } } = useForm()
-    const { registerJobSeeker } = useContext(AuthContext)
+    const { registerJobSeeker } = useAuth()
     return (
         <>
             <h1>Jobseeker Register</h1>

@@ -1,8 +1,8 @@
-import { useContext, useState } from 'react';
-import { AuthContext } from '../../context/authContext';
+import { useState } from 'react';
+import { useAuth } from '../../hooks/useAuth';
 
 const JLogin = () => {
-    const { login } = useContext(AuthContext)
+    const { login } = useAuth()
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     return (

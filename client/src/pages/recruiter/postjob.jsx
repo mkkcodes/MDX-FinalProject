@@ -1,9 +1,9 @@
 import { useForm, Controller, useFieldArray } from 'react-hook-form';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
-import { useAuth } from '../../context/authContext';
+import { useAuth } from '../../hooks/useAuth';
 import axios from 'axios';
-
+import { useNavigate } from 'react-router-dom';
 const PostJob = () => {
     let modules = {
         toolbar: [
@@ -19,10 +19,12 @@ const PostJob = () => {
         control,
         name: "tags"
     });
-    const watchAllFields = watch();
-    console.log(watchAllFields.tags)
+    // const watchAllFields = watch();
+    // console.log(watchAllFields.tags)
 
     const { user } = useAuth()
+
+    const navigate = useNavigate()
 
     const onSubmit = async (data) => {
         await axios.post('http://localhost:5000/jobs', {
@@ -35,7 +37,7 @@ const PostJob = () => {
         },
             { withCredentials: true })
             .then((response) => {
-                console.log(response)
+                navigate('/recruiter')
             }).catch((error) => {
                 console.log(error)
             })

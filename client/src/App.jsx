@@ -1,4 +1,4 @@
-import { Routes, Route, Link } from 'react-router-dom'
+import { Routes, Route } from 'react-router-dom'
 import JHome from './pages/jobseeker/home.jsx'
 import RHome from './pages/recruiter/home.jsx'
 import JLogin from './pages/jobseeker/login.jsx'
