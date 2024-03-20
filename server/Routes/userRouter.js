@@ -31,11 +31,11 @@ userRouter.put('/:id', upload.single('image'), async (req, res) => {
             const oldImageKey = user.image.replace('https://mdx-final-project.s3.eu-west-2.amazonaws.com/', '');
             if (oldImageKey !== 'unnamed.png') {
                 await deleteImage(oldImageKey);
+            } else {
+                user.points += 10
             }
         }
         user.name = req.body.name || user.name
-        user.email = user.email
-        user.password = user.password
         user.location = req.body.location || user.location
         user.description = req.body.description || user.description
         user.image = req.file.location || user.image

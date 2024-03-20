@@ -33,8 +33,6 @@ recruiterRouter.put('/:id', upload.single('image'), async (req, res) => {
             }
         }
         recruiter.name = req.body.name || recruiter.name
-        recruiter.email = req.body.email || recruiter.email
-        recruiter.password = req.body.password || recruiter.password
         recruiter.location = req.body.location || recruiter.location
         recruiter.description = req.body.description || recruiter.description
         recruiter.image = req.file.location || recruiter.image

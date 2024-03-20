@@ -5,9 +5,10 @@ const passport = require('../Middleware/passportConfig')
 const jwt = require('jsonwebtoken')
 const { isAuthenticated, isAuthenticatedRecruiter } = require('../Middleware/authMiddleware');
 const MAX_AGE = 24 * 60 * 60 * 1000
+
 //POST route to register and authenticate the user
 authRouter.post('/user/register', passport.authenticate('local-signup', { session: true }), (req, res) => {
-    res.status(200).json({ type: 'user', message: 'User registered successfully' })
+    res.status(200).json({ type: 'user', user: req.user.id, message: 'User registered successfully' })
 
 })
 //POST route to login the user
@@ -56,7 +57,7 @@ authRouter.post('/user/logout', (req, res) => {
 
 //POST route to register and authenticate the recruiter
 authRouter.post('/recruiter/register', passport.authenticate('local-recruiter-signup', { session: true }), (req, res) => {
-    res.status(200).json({ type: 'recruiter', message: 'Recruiter registered successfully' })
+    res.status(200).json({ type: 'recruiter', user: req.user.id, message: 'Recruiter registered successfully' })
 })
 
 //POST route to login the recruiter
