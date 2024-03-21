@@ -1,7 +1,7 @@
 const app = require('express')
 const recruiterRouter = app.Router()
 const Recruiter = require('../Models/Recruiter')
-const { upload, deleteImage } = require('../Middleware/s3config')
+const { uploadImage, deleteImage } = require('../Middleware/s3config')
 
 //GET route to get all recruiters
 recruiterRouter.get('/', async (req, res) => {
@@ -23,7 +23,7 @@ recruiterRouter.post('/', (req, res) => {
         .catch((err) => res.status(500).send('Error saving the recruiter'))
 })
 
-recruiterRouter.put('/:id', upload.single('image'), async (req, res) => {
+recruiterRouter.put('/:id', uploadImage.single('image'), async (req, res) => {
     const recruiter = await Recruiter.findById(req.params.id)
     if (recruiter) {
         if (req.file && req.file.location !== recruiter.image) {

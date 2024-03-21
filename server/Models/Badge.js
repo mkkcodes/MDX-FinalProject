@@ -4,7 +4,6 @@ const mongoose = require('mongoose')
 const badgeSchema = new mongoose.Schema({
     name: String,
     description: String,
-    criteria: String,
     icon: String,
 })
 

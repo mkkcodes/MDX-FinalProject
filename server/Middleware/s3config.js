@@ -12,7 +12,7 @@ const s3Client = new S3Client({
     }
 });
 
-const upload = multer({
+const uploadImage = multer({
     storage: multerS3({
         s3: s3Client,
         bucket: 'mdx-final-project',
@@ -20,9 +20,8 @@ const upload = multer({
         metadata: function (req, file, cb) {
             cb(null, { fieldName: file.fieldname });
         },
-        //TODO add a key to the file to be unique
         key: function (req, file, cb) {
-            cb(null, Date.now().toString() + file.originalname) // append the timestamp to the file name
+            cb(null, 'profile/' + Date.now().toString() + file.originalname) // append the timestamp to the file name
         },
         contentType: multerS3.AUTO_CONTENT_TYPE, // set ContentType automatically based on file type (so that it is not downloaded automatically in browser)
     }),
@@ -44,4 +43,52 @@ const deleteImage = async (key) => {
     }
 }
 
-module.exports = { upload, deleteImage };
+const uploadPdf = multer({
+    storage: multerS3({
+        s3: s3Client,
+        bucket: 'mdx-final-project',
+        acl: 'public-read', // if you want the uploaded files to be publicly readable
+        metadata: function (req, file, cb) {
+            cb(null, { fieldName: file.fieldname });
+        },
+        key: function (req, file, cb) {
+            cb(null, 'cv/' + Date.now().toString() + file.originalname) // append the timestamp to the file name
+        },
+        contentType: multerS3.AUTO_CONTENT_TYPE, // set ContentType automatically based on file type
+    }),
+    limits: {
+        fileSize: 5 * 1024 * 1024, // keep pdf size < 5 MB
+    },
+    fileFilter: function (req, file, cb) {
+        checkFileType(file, cb);
+    }
+});
+
+function checkFileType(file, cb) {
+    // Allowed ext
+    const filetypes = /pdf/;
+    // Check ext
+    const extname = filetypes.test(path.extname(file.originalname).toLowerCase());
+    // Check mime
+    const mimetype = filetypes.test(file.mimetype);
+
+    if (mimetype && extname) {
+        return cb(null, true);
+    } else {
+        cb('Error: PDFs Only!');
+    }
+}
+
+const deletePdf = async (key) => {
+    try {
+        const params = {
+            Bucket: 'mdx-final-project',
+            Key: key
+        }
+        await s3Client.send(new DeleteObjectCommand(params));
+    } catch (error) {
+        console.log('Error deleting pdf from S3', error);
+    }
+}
+
+module.exports = { uploadImage, deleteImage, uploadPdf, deletePdf };

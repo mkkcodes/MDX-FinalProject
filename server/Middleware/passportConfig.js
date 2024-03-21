@@ -2,8 +2,7 @@ const passport = require('passport');
 const LocalStrategy = require('passport-local').Strategy;
 const User = require('../Models/User');
 const Recruiter = require('../Models/Recruiter');
-const bcrypt = require('bcryptjs');
-
+const challenges = require('../Data/challenges');
 
 passport.use(
     "local-signup",
@@ -22,7 +21,7 @@ passport.use(
                 }
                 const name = req.body.name
                 // Create a new user with the user data provided
-                const user = await User.create({ name, email, password });
+                const user = await User.create({ name, email, password, challenges });
                 return done(null, user);
             } catch (error) {
                 done(error);

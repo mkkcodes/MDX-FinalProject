@@ -2,9 +2,7 @@ const app = require('express')
 require('dotenv').config()
 const authRouter = app.Router()
 const passport = require('../Middleware/passportConfig')
-const jwt = require('jsonwebtoken')
 const { isAuthenticated, isAuthenticatedRecruiter } = require('../Middleware/authMiddleware');
-const MAX_AGE = 24 * 60 * 60 * 1000
 
 //POST route to register and authenticate the user
 authRouter.post('/user/register', passport.authenticate('local-signup', { session: true }), (req, res) => {

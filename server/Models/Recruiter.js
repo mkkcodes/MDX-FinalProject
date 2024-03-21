@@ -16,7 +16,7 @@ const recruiterSchema = new mongoose.Schema({
     description: String,
     image: {
         type: String,
-        default: 'https://mdx-final-project.s3.eu-west-2.amazonaws.com/unnamed.png'
+        default: 'https://mdx-final-project.s3.eu-west-2.amazonaws.com/profile/unnamed.png'
     }
 })
 

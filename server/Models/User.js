@@ -15,34 +15,53 @@ const userSchema = new mongoose.Schema({
     },
     image: {
         type: String,
-        default: 'https://mdx-final-project.s3.eu-west-2.amazonaws.com/unnamed.png'
+        default: 'https://mdx-final-project.s3.eu-west-2.amazonaws.com/profile/unnamed.png'
     },
-    points: {
+    rewardPoints: {
         type: Number,
         default: 0
     },
-    badges: [
-        {
-            badgeID: mongoose.Schema.Types.ObjectId,
-            name: String,
-            description: String,
-            dateEarned: Date,
-        }
-    ],
+    tokenPoints: {
+        type: Number,
+        default: 0
+    },
     challenges: [
         {
             challengeID: mongoose.Schema.Types.ObjectId,
             name: String,
             description: String,
-            progressStatus: Number,
-            completionDate: Number,
+            progressStatus: {
+                type: Number,
+                default: 0
+            },
+            completionDate: {
+                type: Date,
+                default: 0
+            },
+            rewardBadgeID: mongoose.Schema.Types.ObjectId,
+        }
+    ],
+    badges: [
+        {
+            badgeID: mongoose.Schema.Types.ObjectId,
+            name: String,
+            description: String,
+            icon: String,
+            dateEarned: Date,
         }
     ],
     resumes: [
         {
             resumeID: mongoose.Schema.Types.ObjectId,
             resumeFile: String,
-            dateUploaded: Date,
+            dateUploaded: {
+                type: Date,
+                default: Date.now
+            },
+            resumeReward: {
+                type: Boolean,
+                default: false
+            }
         }
     ]
 })

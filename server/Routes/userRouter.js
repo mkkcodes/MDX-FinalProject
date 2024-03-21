@@ -1,7 +1,8 @@
 const app = require('express')
 const userRouter = app.Router()
 const User = require('../Models/User')
-const { upload, deleteImage } = require('../Middleware/s3config')
+const { uploadImage, deleteImage, uploadPdf, deletePdf } = require('../Middleware/s3config')
+const Badge = require('../Models/Badge')
 
 // GET route to get all users
 userRouter.get('/', async (req, res) => {
@@ -24,16 +25,29 @@ userRouter.get('/:userId', async (req, res) => {
 })
 
 // PUT route to update user information
-userRouter.put('/:id', upload.single('image'), async (req, res) => {
+userRouter.put('/:id', uploadImage.single('image'), async (req, res) => {
     const user = await User.findById(req.params.id)
     if (user) {
         if (req.file && req.file.location !== user.image) {
             const oldImageKey = user.image.replace('https://mdx-final-project.s3.eu-west-2.amazonaws.com/', '');
-            if (oldImageKey !== 'unnamed.png') {
+            if (oldImageKey !== 'profile/unnamed.png') {
                 await deleteImage(oldImageKey);
             } else {
+                //TODO give badge for uploading a profile picture
+                const challenge = user.challenges.find(challenge => challenge.name === 'Challenge 1')
+                challenge.progressStatus += 1
+                const badge = challenge.rewardBadgeID
+                const badgeData = await Badge.findById(badge)
+                user.badges.push({
+                    badgeID: badge,
+                    name: badgeData.name,
+                    description: badgeData.description,
+                    icon: badgeData.icon,
+                    dateEarned: Date.now()
+                })
                 user.points += 10
             }
+
         }
         user.name = req.body.name || user.name
         user.location = req.body.location || user.location
@@ -47,7 +61,38 @@ userRouter.put('/:id', upload.single('image'), async (req, res) => {
     }
 });
 
+//upload a resume
+userRouter.post('/:id/resume', uploadPdf.single('resume'), async (req, res) => {
+    const user = await User.findById(req.params.id)
+    if (user && req.file) {
+        user.resumes.push({
+            resumeFile: req.file.location
+        })
+        const updatedUser = await user.save()
+        res.status(200).json(updatedUser)
+    } else {
+        res.status(404).send('User not found')
+    }
+})
 
+// DELETE resume from user
+userRouter.delete('/:id/resume/:resumeId', async (req, res) => {
+    const user = await User.findById(req.params.id)
+    if (user) {
+        const resume = user.resumes.find(resume => resume._id == req.params.resumeId)
+        if (resume) {
+            const resumeKey = resume.resumeFile.replace('https://mdx-final-project.s3.eu-west-2.amazonaws.com/', '');
+            await deletePdf(resumeKey);
+            user.resumes = user.resumes.filter(resume => resume._id != req.params.resumeId)
+            await user.save()
+            res.status(200).json(user)
+        } else {
+            res.status(404).send('Resume not found')
+        }
+    } else {
+        res.status(404).send('User not found')
+    }
+})
 
 
 module.exports = userRouter
