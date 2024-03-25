@@ -14,7 +14,7 @@ const PostJob = () => {
     }
     let formats = ["size", "bold", "list"]
 
-    const { register, handleSubmit, control, watch, getValues, formState: { errors } } = useForm();
+    const { register, handleSubmit, control, formState: { errors } } = useForm();
     const { fields, append, remove } = useFieldArray({
         control,
         name: "tags"
@@ -36,7 +36,7 @@ const PostJob = () => {
             salary: data.salary
         },
             { withCredentials: true })
-            .then((response) => {
+            .then(() => {
                 navigate('/recruiter')
             }).catch((error) => {
                 console.log(error)
