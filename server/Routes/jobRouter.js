@@ -1,6 +1,8 @@
 const app = require('express')
 const jobRouter = app.Router()
 const Job = require('../Models/Job')
+const Recruiter = require('../Models/Recruiter')
+const User = require('../Models/User')
 
 //GET route to get all the jobs
 jobRouter.get('/', async (req, res) => {
@@ -16,10 +18,16 @@ jobRouter.get('/', async (req, res) => {
 
 //POST route to add a new job
 jobRouter.post('/', async (req, res) => {
+    const recruiter = await Recruiter.findById(req.body.recruiterID)
     const job = new Job({
         title: req.body.title,
         description: req.body.description,
-        recruiterID: req.body.recruiterID,
+        recruiter: {
+            recruiterID: recruiter._id,
+            name: recruiter.name,
+            location: recruiter.location,
+            image: recruiter.image,
+        },
         location: req.body.location,
         tags: req.body.tags,
         salary: req.body.salary,
@@ -28,6 +36,22 @@ jobRouter.post('/', async (req, res) => {
     try {
         const newJob = await job.save()
         res.status(201).json(newJob)
+    } catch (error) {
+        res.status(400).json({ message: error.message })
+    }
+})
+
+//PUT route to update applicants 
+jobRouter.put('/application/:id', async (req, res) => {
+    const job = await Job.findById(req.params.id)
+    job.applicants.push(req.body)
+    const user = await User.findById(req.body.applicantID)
+    user.appliedJobs.push({ jobID: req.params.id, status: req.body.status, message: req.body.message })
+    user.rewardPoints += job.rewardPoints
+    try {
+        const updatedJob = await job.save()
+        const updatedUser = await user.save()
+        res.status(200).json({ updatedJob, updatedUser })
     } catch (error) {
         res.status(400).json({ message: error.message })
     }

@@ -10,10 +10,22 @@ const jobSchema = new mongoose.Schema({
         type: String,
         required: [true, 'Description is required']
     },
-    recruiterID: {
-        type: mongoose.Schema.Types.ObjectId,
-        required: [true, 'Recruiter ID is required']
+    recruiter: {
+        recruiterID: mongoose.Schema.Types.ObjectId,
+        name: String,
+        location: String,
+        image: String,
+
     },
+    applicants: [{
+        applicantID: mongoose.Schema.Types.ObjectId,
+        name: String,
+        email: String,
+        status: String,
+        coverLetter: String,
+        message: String,
+        resume: String,
+    }],
     location: String,
     tags: [String],
     salary: String,

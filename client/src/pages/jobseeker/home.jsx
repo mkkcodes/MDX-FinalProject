@@ -1,5 +1,5 @@
 import Navigation from "../../components/Navigation/jobseeker";
-import Jobs from "./job";
+import Jobs from "../../components/Job";
 const JHome = () => {
     return (
         <>

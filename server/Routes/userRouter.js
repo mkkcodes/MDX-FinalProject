@@ -64,9 +64,11 @@ userRouter.put('/:id', uploadImage.single('image'), async (req, res) => {
 //upload a resume
 userRouter.post('/:id/resume', uploadPdf.single('resume'), async (req, res) => {
     const user = await User.findById(req.params.id)
+    console.log(req.file.originalname)
     if (user && req.file) {
         user.resumes.push({
-            resumeFile: req.file.location
+            resumeFile: req.file.location,
+            resumeName: req.file.originalname
         })
         const updatedUser = await user.save()
         res.status(200).json(updatedUser)

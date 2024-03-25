@@ -17,6 +17,11 @@ const userSchema = new mongoose.Schema({
         type: String,
         default: 'https://mdx-final-project.s3.eu-west-2.amazonaws.com/profile/unnamed.png'
     },
+    appliedJobs: [{
+        jobID: mongoose.Schema.Types.ObjectId,
+        status: String,
+        message: String,
+    }],
     rewardPoints: {
         type: Number,
         default: 0
@@ -54,6 +59,7 @@ const userSchema = new mongoose.Schema({
         {
             resumeID: mongoose.Schema.Types.ObjectId,
             resumeFile: String,
+            resumeName: String,
             dateUploaded: {
                 type: Date,
                 default: Date.now
