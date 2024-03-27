@@ -11,6 +11,8 @@ import JRegister from './pages/jobseeker/register.jsx'
 import Profile from './pages/jobseeker/profile.jsx'
 import PostJob from './pages/recruiter/postjob.jsx'
 import JobDetails from './pages/jobseeker/jobDetails.jsx'
+import MyJobs from './pages/recruiter/myjobs.jsx'
+import EmploymentDetails from './pages/recruiter/employmentDetails.jsx'
 
 
 const App = () => {
@@ -31,6 +33,8 @@ const App = () => {
                 <Route path="/recruiter" element={<RecruiterPrivateRoute />}>
                     <Route path="" element={<RHome />} />
                     <Route path="post-jobs" element={<PostJob />} />
+                    <Route path="my-jobs" element={<MyJobs />} />
+                    <Route path="jobs/:id" element={<EmploymentDetails />} />
                 </Route>
             </Routes>
         </>

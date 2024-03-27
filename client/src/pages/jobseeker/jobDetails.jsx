@@ -54,14 +54,14 @@ const JobDetails = () => {
                             <textarea name="coverLetter" id="coverLetter" cols="30" rows="10" {...register("coverLetter")}></textarea>
                             {data.resumes.map((resume, index) => (
                                 //TODO add onClick to redirect to PDF view
-                                <div>
+                                <div key={index}>
                                     <input type="radio" name="resume" value={data.resumeFile} {...register("resume", { required: true })} />
                                     <div>{resume.resumeName}</div>
                                     {errors.resume?.type === 'required' && <p>Resume is required</p>}
                                 </div>
 
                             ))}
-                            <button type="submit">Apply</button> : <div>Resume submitted</div>
+                            <button type="submit">Apply</button>
 
                         </form>
 
