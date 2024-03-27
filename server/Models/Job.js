@@ -24,7 +24,8 @@ const jobSchema = new mongoose.Schema({
         status: String,
         coverLetter: String,
         message: String,
-        resume: String,
+        resumeFile: String,
+        resumeName: String
     }],
     location: String,
     tags: [String],

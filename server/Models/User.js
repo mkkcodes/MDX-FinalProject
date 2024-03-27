@@ -57,19 +57,18 @@ const userSchema = new mongoose.Schema({
     ],
     resumes: [
         {
-            resumeID: mongoose.Schema.Types.ObjectId,
             resumeFile: String,
             resumeName: String,
             dateUploaded: {
                 type: Date,
                 default: Date.now
             },
-            resumeReward: {
-                type: Boolean,
-                default: false
-            }
         }
-    ]
+    ],
+    resumeReward: {
+        type: Boolean,
+        default: false
+    }
 })
 
 
