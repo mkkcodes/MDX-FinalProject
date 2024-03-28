@@ -14,6 +14,16 @@ jobRouter.get('/', async (req, res) => {
     }
 })
 
+//GET route to get a specific job
+jobRouter.get('/:id', async (req, res) => {
+    try {
+        const job = await Job.findById(req.params.id)
+        res.status(200).json(job)
+    } catch (error) {
+        res.status(500).json({ message: error.message })
+    }
+})
+
 //GET route to get recruiter's jobs
 jobRouter.get('/recruiter/:id', async (req, res) => {
     try {
@@ -81,6 +91,21 @@ jobRouter.put('/application/:id', async (req, res) => {
     }
 })
 
-
+// PUT route to update job status
+jobRouter.put('/status/:id', async (req, res) => {
+    const job = await Job.findById(req.params.id)
+    const applicant = job.applicants.find(applicant => applicant.applicantID == req.body.applicantID)
+    const user = await User.findById(req.body.applicantID)
+    const appliedJob = user.appliedJobs.find(appliedJob => appliedJob.jobID == req.params.id)
+    appliedJob.status = req.body.status
+    applicant.status = req.body.status
+    try {
+        const updatedJob = await job.save()
+        const updatedUser = await user.save()
+        res.status(200).json(updatedJob)
+    } catch (error) {
+        res.status(400).json({ message: error.message })
+    }
+})
 
 module.exports = jobRouter

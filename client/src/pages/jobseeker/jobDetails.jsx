@@ -19,12 +19,22 @@ const JobDetails = () => {
 
 
     const applyJob = async (data) => {
-        await axios.put('http://localhost:5000/jobs/application/' + job._id, data)
+        let resumeData = JSON.parse(data.resume);
+        await axios.put('http://localhost:5000/jobs/application/' + job._id, {
+            applicantID: data.applicantID,
+            name: data.name,
+            email: data.email,
+            status: data.status,
+            coverLetter: data.coverLetter,
+            resumeFile: resumeData.resumeFile,
+            resumeName: resumeData.resumeName
+        })
             .then(() => {
                 navigate('/jobseeker')
             }).catch((error) => {
                 console.log(error)
             })
+
     }
     return (
         <>
@@ -55,7 +65,7 @@ const JobDetails = () => {
                             {data.resumes.map((resume, index) => (
                                 //TODO add onClick to redirect to PDF view
                                 <div key={index}>
-                                    <input type="radio" name="resume" value={data.resumeFile} {...register("resume", { required: true })} />
+                                    <input type="radio" name="resume" value={JSON.stringify({ resumeFile: resume.resumeFile, resumeName: resume.resumeName })} {...register("resume", { required: true })} />
                                     <div>{resume.resumeName}</div>
                                     {errors.resume?.type === 'required' && <p>Resume is required</p>}
                                 </div>

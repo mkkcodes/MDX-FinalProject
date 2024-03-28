@@ -37,7 +37,7 @@ const PostJob = () => {
         },
             { withCredentials: true })
             .then(() => {
-                navigate('/recruiter')
+                navigate('/recruiter/my-jobs')
             }).catch((error) => {
                 console.log(error)
             })
