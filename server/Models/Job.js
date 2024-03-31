@@ -21,6 +21,8 @@ const jobSchema = new mongoose.Schema({
         applicantID: mongoose.Schema.Types.ObjectId,
         name: String,
         email: String,
+        phone: String,
+        skills: [String],
         status: String,
         coverLetter: String,
         message: String,

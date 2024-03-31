@@ -1,20 +1,31 @@
 import { useAuth } from "../../hooks/useAuth";
 import useFetch from "../../hooks/useFetch";
 import Navigation from "../../components/Navigation/jobseeker";
-import { useForm } from "react-hook-form";
+import { useFieldArray, useForm } from "react-hook-form";
 import axios from "axios";
 import { useEffect, useState } from "react";
-
 
 const Profile = () => {
     const { user } = useAuth()
     const { data, loading, error } = useFetch(`http://localhost:5000/users/${user}`)
-    const { register, handleSubmit, formState: { errors }, reset } = useForm()
+    const { register: register1, handleSubmit: handleSubmit1, control, formState: { errors: errors1 }, reset } = useForm()
+    const { register: register2, handleSubmit: handleSubmit2, formState: { errors: errors2 }, reset: reset2 } = useForm()
+    const { register: register3, handleSubmit: handleSubmit3, formState: { errors: errors3 } } = useForm()
     const [userData, setUserData] = useState({})
+    const [isEdit, setIsEdit] = useState(false)
+    const [formImage, setFormImage] = useState(null)
+    const { fields, append, remove } = useFieldArray({
+        control,
+        name: "skills"
+    });
 
     useEffect(() => {
         if (data) {
             setUserData(data)
+            setFormImage(data.image)
+            reset({
+                skills: data.skills
+            })
         }
     }, [data])
 
@@ -28,7 +39,8 @@ const Profile = () => {
             }
         }).then((res) => {
             setUserData(res.data)
-            reset({ resume: '' })
+            reset2({ resume: '' })
+            setIsEdit(false)
         }).catch((error) => {
             console.error(error)
         })
@@ -42,6 +54,31 @@ const Profile = () => {
                 console.error(error)
             })
     }
+
+    const updateUser = async (data) => {
+        await axios.put(`http://localhost:5000/users/${user}`, data)
+            .then((res) => {
+                setUserData(res.data)
+                setIsEdit(false)
+            }).catch((error) => {
+                console.error(error)
+            })
+    }
+
+    const updateProfileImage = async (data) => {
+        const formData = new FormData()
+        formData.append('image', data.image[0])
+        await axios.put(`http://localhost:5000/users/image/${user}`, formData, {
+            headers: {
+                'Content-Type': 'multipart/form-data'
+            }
+        }).then((res) => {
+            setUserData(res.data)
+            setIsEdit(false)
+        }).catch((error) => {
+            console.error(error)
+        })
+    }
     return (
         <>
             <Navigation />
@@ -49,27 +86,93 @@ const Profile = () => {
             {error && <p>Error: {error.message}</p>}
             {userData && (
                 <div>
-                    <h1>{userData.name}</h1>
-                    <p>{userData.email}</p>
-                    <p>{userData.location}</p>
-                    <p>{userData.description}</p>
-                    <img src={userData.image} alt={userData.name} />
+                    {isEdit ? (
+                        <>
+                            <button onClick={() => { setIsEdit(false); setFormImage(userData.image) }}>Cancel</button>
+                            {/* Update normal information */}
+                            <form onSubmit={handleSubmit1(updateUser)}>
+                                <div>
+                                    <label htmlFor="name">Name</label>
+                                    <input type="text" name="name" id="name" defaultValue={userData.name} {...register1("name", { required: true })} />
+                                </div>
+                                <div>
+                                    <p>{userData.email}</p>
+                                </div>
+                                <div>
+                                    <label htmlFor="phone">Phone</label>
+                                    <input type="number" name="phone" id="phone" defaultValue={userData.phone} {...register1("phone")} />
+                                </div>
+                                <div>
+                                    <label htmlFor="skills">Skills</label>
+                                    {fields.map((item, index) => (
+                                        <div key={item.id}>
+                                            <input type="text" {...register1(`skills.${index}`, { required: true })} />
+                                            <button type="button" onClick={() => remove(index)}>Remove</button>
+                                        </div>
+                                    ))}
+                                    <button type="button" onClick={() => append('')}>Add Skill</button>
+                                </div>
+                                <button type="submit">Submit</button>
+                            </form>
+                            {/* Upload new resume */}
+                            <form onSubmit={handleSubmit2(uploadResume)}>
+                                <input type="file" name="resume" id="resume" {...register2("resume", { required: true })} />
+                                {errors2.resume?.type === "required" && <p>Resume is required</p>}
+                                <button type="submit">Submit</button>
+                            </form>
+                        </>
+                    ) : (
+                        <>
+                            <button onClick={() => setIsEdit(true)}>Edit</button>
+                            <p>Name: {userData.name}</p>
+                            <p>Email : {userData.email}</p>
+                            <p>Phone: {userData.phone}</p>
+                            <p>Skills: {userData.skills?.length > 0 ? userData.skills.join(", ") : userData.skills}</p>
+                        </>
+                    )}
+                    <p>Reward points: {userData.rewardPoints}</p>
+                    <p>Token points: {userData.tokenPoints}</p>
+                    <form onSubmit={handleSubmit3(updateProfileImage)}>
+                        <img src={formImage} alt={userData.name} />
+                        {isEdit &&
+                            <>
+                                <input type="file" name="image" id="image" {...register3("image", { required: true })} onChange={(e) => setFormImage(URL.createObjectURL(e.target.files[0]))} />
+                                {errors3.image?.type === "required" && <p>Image is required</p>}
+                                <button type="submit">Upload</button>
+                            </>
+                        }
+
+                    </form>
                     {userData.resumes && userData.resumes.map((resume, index) => (
                         <div key={index}>
                             <a href={resume.resumeFile}>{resume.resumeName}</a>
-                            <button onClick={() => deleteResume(resume._id)}>Delete</button>
+                            {isEdit &&
+                                <button onClick={() => deleteResume(resume._id)}>Delete</button>
+                            }
                         </div>
                     ))}
-                    <form onSubmit={handleSubmit(uploadResume)}>
-                        <label htmlFor="resume">Resume</label>
-                        <input type="file" name="resume" id="resume" {...register("resume", { required: true })} />
-                        {errors.resume?.type === "required" && <p>Resume is required</p>}
-                        <button type="submit">Submit</button>
-                    </form>
+                    {userData.badges && userData.badges.map((badge, index) => (
+                        <div key={index}>
+                            <img src={badge.icon} alt={badge.name} />
+                            <p>{badge.name}</p>
+                            <p>{badge.description}</p>
+                            <p>{badge.dateEarned}</p>
+                        </div>
+                    ))}
+                    {userData.challenges && userData.challenges.map((challenge, index) => (
+                        <div key={index}>
+                            <p>{challenge.name}</p>
+                            <p>{challenge.description}</p>
+                            <p>{challenge.progressStatus}</p>
+                            <p>{challenge.completionDate}</p>
+                            <img src={challenge.rewardBadgeID.icon} alt={challenge.rewardBadgeID.name} />
+                        </div>
+                    ))}
                 </div>
             )}
         </>
     );
 }
+
 
 export default Profile;

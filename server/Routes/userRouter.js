@@ -24,8 +24,8 @@ userRouter.get('/:userId', async (req, res) => {
     }
 })
 
-// PUT route to update user information
-userRouter.put('/:id', uploadImage.single('image'), async (req, res) => {
+// PUT route to update user image
+userRouter.put('/image/:id', uploadImage.single('image'), async (req, res) => {
     const user = await User.findById(req.params.id)
     if (user) {
         if (req.file && req.file.location !== user.image) {
@@ -33,7 +33,6 @@ userRouter.put('/:id', uploadImage.single('image'), async (req, res) => {
             if (oldImageKey !== 'profile/unnamed.png') {
                 await deleteImage(oldImageKey);
             } else {
-                //TODO give badge for uploading a profile picture
                 const challenge = user.challenges.find(challenge => challenge.name === 'Challenge 1')
                 challenge.progressStatus += 1
                 const badge = challenge.rewardBadgeID
@@ -45,13 +44,9 @@ userRouter.put('/:id', uploadImage.single('image'), async (req, res) => {
                     icon: badgeData.icon,
                     dateEarned: Date.now()
                 })
-                user.points += 10
+                user.rewardPoints += 10
             }
-
         }
-        user.name = req.body.name || user.name
-        user.location = req.body.location || user.location
-        user.description = req.body.description || user.description
         user.image = req.file.location || user.image
 
         const updatedUser = await user.save()
@@ -61,15 +56,43 @@ userRouter.put('/:id', uploadImage.single('image'), async (req, res) => {
     }
 });
 
+// PUT route to update user information
+userRouter.put('/:id', async (req, res) => {
+    const user = await User.findById(req.params.id)
+    if (user) {
+        user.name = req.body.name || user.name
+        user.phone = req.body.phone || user.phone
+        user.skills = req.body.skills || user.skills
+        const updatedUser = await user.save()
+        res.status(200).json(updatedUser)
+    } else {
+        res.status(404).send('User not found')
+    }
+})
+
 //upload a resume
 userRouter.post('/:id/resume', uploadPdf.single('resume'), async (req, res) => {
     const user = await User.findById(req.params.id)
-    console.log(req.file.originalname)
     if (user && req.file) {
         user.resumes.push({
             resumeFile: req.file.location,
             resumeName: req.file.originalname
         })
+        const challenge = user.challenges.find(challenge => challenge.name === 'Challenge 2')
+        if (challenge.progressStatus < 1) {
+            challenge.progressStatus += 1
+            const badge = challenge.rewardBadgeID
+            const badgeData = await Badge.findById(badge)
+            user.badges.push({
+                badgeID: badge,
+                name: badgeData.name,
+                description: badgeData.description,
+                icon: badgeData.icon,
+                dateEarned: Date.now()
+            })
+        }
+        user.rewardPoints += 10
+
         const updatedUser = await user.save()
         res.status(200).json(updatedUser)
     } else {

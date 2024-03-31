@@ -24,6 +24,7 @@ const JobDetails = () => {
             applicantID: data.applicantID,
             name: data.name,
             email: data.email,
+            phone: data.phone,
             status: data.status,
             coverLetter: data.coverLetter,
             resumeFile: resumeData.resumeFile,
@@ -60,7 +61,8 @@ const JobDetails = () => {
                             <input type="hidden" name="email" value={data.email} {...register("email")} />
 
                             <input type="hidden" name="status" value="Applied" {...register("status")} />
-
+                            <input type="hidden" name="phone" value={data.phone} {...register("phone")} />
+                            <input type="hidden" name="skills" value={data.skills} {...register("tags")} />
                             <textarea name="coverLetter" id="coverLetter" cols="30" rows="10" {...register("coverLetter")}></textarea>
                             {data.resumes.map((resume, index) => (
                                 //TODO add onClick to redirect to PDF view

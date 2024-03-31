@@ -15,6 +15,8 @@ const EmploymentDetails = () => {
 
     const location = useLocation()
     const [job, setJob] = useState()
+    const [applicantDetails, setApplicantDetails] = useState(null)
+
     const jobID = location.state.job._id
     useEffect(() => {
         const fetchJob = async () => {
@@ -57,6 +59,10 @@ const EmploymentDetails = () => {
             }).catch((error) => {
                 console.log(error)
             })
+    }
+
+    const handleClickApplicant = (applicant) => {
+        setApplicantDetails(applicant)
     }
     return (
         <>
@@ -113,7 +119,20 @@ const EmploymentDetails = () => {
                             <button onClick={() => setIsEdit(true)}>Edit</button>
                         </div>
                     }
-                    <ApplicantList job={job} />
+                    <ApplicantList job={job} handleClickApplicant={handleClickApplicant} />
+
+                    {applicantDetails && (
+                        <div>
+                            <div>Name: {applicantDetails.name}</div>
+                            <div>Email: {applicantDetails.email}</div>
+                            <div>Phone: {applicantDetails.phone}</div>
+                            <div>Skills: {applicantDetails.skills?.length > 0 ? applicantDetails.skills.join(",") : applicantDetails.skills}</div>
+                            <div>CoverLetter: {applicantDetails.coverLetter}</div>
+                            <a href={applicantDetails.resumeFile}>{applicantDetails.resumeName}</a>
+
+
+                        </div>
+                    )}
                 </>
             )}
         </>

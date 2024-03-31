@@ -13,10 +13,12 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: [true, 'Password is required']
     },
+    phone: String,
     image: {
         type: String,
         default: 'https://mdx-final-project.s3.eu-west-2.amazonaws.com/profile/unnamed.png'
     },
+    skills: [String],
     appliedJobs: [{
         jobID: mongoose.Schema.Types.ObjectId,
         jobTitle: String,
