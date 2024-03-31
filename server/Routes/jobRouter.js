@@ -34,6 +34,17 @@ jobRouter.get('/recruiter/:id', async (req, res) => {
     }
 })
 
+//GET route to get user's applied jobs
+jobRouter.get('/applied/:id', async (req, res) => {
+    try {
+        const user = await User.findById(req.params.id)
+        const appliedJobs = user.appliedJobs
+        res.status(200).json(appliedJobs)
+    } catch (error) {
+        res.status(500).json({ message: error.message })
+    }
+})
+
 //POST route to add a new job
 jobRouter.post('/', async (req, res) => {
     const recruiter = await Recruiter.findById(req.body.recruiterID)
@@ -80,7 +91,17 @@ jobRouter.put('/application/:id', async (req, res) => {
     const job = await Job.findById(req.params.id)
     job.applicants.push(req.body)
     const user = await User.findById(req.body.applicantID)
-    user.appliedJobs.push({ jobID: req.params.id, status: req.body.status, message: req.body.message })
+    user.appliedJobs.push({
+        jobID: job._id,
+        jobTitle: job.title,
+        description: job.description,
+        recruiterID: job.recruiter.recruiterID,
+        recruiterName: job.recruiter.name,
+        location: job.location,
+        tags: job.tags,
+        salary: job.salary,
+        status: req.body.status,
+    })
     user.rewardPoints += job.rewardPoints
     try {
         const updatedJob = await job.save()

@@ -13,6 +13,7 @@ import PostJob from './pages/recruiter/postjob.jsx'
 import JobDetails from './pages/jobseeker/jobDetails.jsx'
 import MyJobs from './pages/recruiter/myjobs.jsx'
 import EmploymentDetails from './pages/recruiter/employmentDetails.jsx'
+import AppliedJobs from './pages/jobseeker/appliedJobs.jsx'
 
 
 const App = () => {
@@ -27,6 +28,7 @@ const App = () => {
                     <Route path="" element={<JHome />} />
                     <Route path="profile" element={<Profile />} />
                     <Route path="jobs/:id" element={<JobDetails />} />
+                    <Route path="applied-jobs" element={<AppliedJobs />} />
                 </Route>
                 <Route path="/recruiter/login" element={<RLogin />} />
                 <Route path="/recruiter/register" element={<RRegister />} />

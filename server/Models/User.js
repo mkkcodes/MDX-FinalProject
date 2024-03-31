@@ -19,6 +19,13 @@ const userSchema = new mongoose.Schema({
     },
     appliedJobs: [{
         jobID: mongoose.Schema.Types.ObjectId,
+        jobTitle: String,
+        description: String,
+        recruiterID: mongoose.Schema.Types.ObjectId,
+        recruiterName: String,
+        location: String,
+        tags: [String],
+        salary: String,
         status: String,
         message: String,
     }],

@@ -14,6 +14,9 @@ const Navigation = () => {
                         <Link to="/jobseeker">Home</Link>
                     </li>
                     <li>
+                        <Link to="/jobseeker/applied-jobs">Applied Jobs</Link>
+                    </li>
+                    <li>
                         <Link to="/jobseeker/profile">Profile</Link>
                     </li>
                     <li>

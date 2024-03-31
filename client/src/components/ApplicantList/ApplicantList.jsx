@@ -17,7 +17,6 @@ const ApplicantList = ({ job, setJob }) => {
         }).catch((error) => {
             console.log(error)
         })
-        console.log(data)
     }
     return (
         <>
@@ -42,8 +41,8 @@ const ApplicantList = ({ job, setJob }) => {
                             ) : (
                                 <div>{applicant.status}</div>
                             )}
-                            <button onClick={() => setEditIndex(index)}>Edit</button>
-                            {editIndex === index && <button onClick={() => setEditIndex(null)}>Cancel</button>}
+                            {editIndex === index ? <button onClick={() => setEditIndex(null)}>Cancel</button>
+                                : <button onClick={() => setEditIndex(index)}>Edit</button>}
                         </div>
                     ))}
                 </>

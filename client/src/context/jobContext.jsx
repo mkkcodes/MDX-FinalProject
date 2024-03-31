@@ -26,7 +26,7 @@ export const JobContextProvider = ({ children }) => {
                 })
         }
         fetchJobs()
-    }, [])
+    }, [user])
 
     const handleJobClick = (job, route) => {
         setSelectedJob(job)
