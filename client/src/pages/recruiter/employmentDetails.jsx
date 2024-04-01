@@ -8,6 +8,7 @@ import ApplicantList from "../../components/ApplicantList/ApplicantList";
 import { useContext, useEffect, useState } from "react";
 import parse from 'html-react-parser'
 import { JobContext } from "../../context/jobContext";
+import ApplicantDetails from "../../components/ApplicantDetails/ApplicantDetails";
 
 const EmploymentDetails = () => {
     const [isEdit, setIsEdit] = useState(false)
@@ -122,16 +123,7 @@ const EmploymentDetails = () => {
                     <ApplicantList job={job} handleClickApplicant={handleClickApplicant} />
 
                     {applicantDetails && (
-                        <div>
-                            <div>Name: {applicantDetails.name}</div>
-                            <div>Email: {applicantDetails.email}</div>
-                            <div>Phone: {applicantDetails.phone}</div>
-                            <div>Skills: {applicantDetails.skills?.length > 0 ? applicantDetails.skills.join(",") : applicantDetails.skills}</div>
-                            <div>CoverLetter: {applicantDetails.coverLetter}</div>
-                            <a href={applicantDetails.resumeFile}>{applicantDetails.resumeName}</a>
-
-
-                        </div>
+                        <ApplicantDetails jobID={job._id} applicantDetails={applicantDetails} setApplicantDetails={setApplicantDetails} />
                     )}
                 </>
             )}

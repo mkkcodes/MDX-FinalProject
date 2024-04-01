@@ -119,11 +119,14 @@ jobRouter.put('/status/:id', async (req, res) => {
     const user = await User.findById(req.body.applicantID)
     const appliedJob = user.appliedJobs.find(appliedJob => appliedJob.jobID == req.params.id)
     appliedJob.status = req.body.status
+    appliedJob.message = req.body.message || appliedJob.message
     applicant.status = req.body.status
+    applicant.message = req.body.message || applicant.message
     try {
         const updatedJob = await job.save()
         const updatedUser = await user.save()
-        res.status(200).json(updatedJob)
+        const updatedApplicant = updatedJob.applicants.find(applicant => applicant.applicantID == req.body.applicantID)
+        res.status(200).json(updatedApplicant)
     } catch (error) {
         res.status(400).json({ message: error.message })
     }
