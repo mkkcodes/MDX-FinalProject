@@ -32,6 +32,10 @@ const jobSchema = new mongoose.Schema({
     location: String,
     tags: [String],
     salary: String,
+    appliable: {
+        type: Boolean,
+        default: true
+    },
     rewardPoints: {
         type: Number,
         default: 10

@@ -78,6 +78,7 @@ jobRouter.put('/:id', async (req, res) => {
     job.location = req.body.location || job.location
     job.salary = req.body.salary || job.salary
     job.tags = req.body.tags || job.tags
+    job.appliable = req.body.appliable !== undefined ? req.body.appliable : job.appliable;
     try {
         const updatedJob = await job.save()
         res.status(200).json(updatedJob)

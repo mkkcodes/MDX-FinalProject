@@ -2,8 +2,7 @@ import axios from "axios"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
 
-const ApplicantDetails = ({ jobID, applicantDetails, setApplicantDetails }) => {
-    const [isEdit, setIsEdit] = useState(false)
+const ApplicantDetails = ({ jobID, applicantDetails, setApplicantDetails, applicantEdit, setApplicantEdit }) => {
     const { register, handleSubmit, formState: { errors } } = useForm()
 
     const updateStatus = async (data) => {
@@ -13,7 +12,7 @@ const ApplicantDetails = ({ jobID, applicantDetails, setApplicantDetails }) => {
             message: data.message
         }).then((res) => {
             setApplicantDetails(res.data)
-            setIsEdit(false)
+            setApplicantEdit(false)
         }).catch((error) => {
             console.log(error)
         })
@@ -28,7 +27,7 @@ const ApplicantDetails = ({ jobID, applicantDetails, setApplicantDetails }) => {
                 <div>Skills: {applicantDetails.skills?.length > 0 ? applicantDetails.skills.join(",") : applicantDetails.skills}</div>
                 <div>CoverLetter: {applicantDetails.coverLetter}</div>
                 <a href={applicantDetails.resumeFile}>{applicantDetails.resumeName}</a>
-                {isEdit ? (
+                {applicantEdit ? (
                     <>
                         <input type="hidden" {...register("applicantID")} value={applicantDetails.applicantID} />
                         <label htmlFor="status">Status</label>
@@ -42,12 +41,12 @@ const ApplicantDetails = ({ jobID, applicantDetails, setApplicantDetails }) => {
                         <textarea id="message" defaultValue={applicantDetails.message} {...register("message", { required: true })}></textarea>
                         {errors.message && <p>{errors.message.message}</p>}
                         <button type="submit">Update</button>
-                        <button onClick={() => setIsEdit(false)}>Cancel</button>
+                        <button onClick={() => setApplicantEdit(false)}>Cancel</button>
                     </>
                 ) : (
                     <>
                         <div>Status: {applicantDetails.status}</div>
-                        <button onClick={() => setIsEdit(true)}>Edit</button>
+                        <button onClick={() => setApplicantEdit(true)}>Edit</button>
                     </>
                 )}
             </form>

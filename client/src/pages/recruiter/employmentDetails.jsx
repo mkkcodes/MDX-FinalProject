@@ -12,6 +12,7 @@ import ApplicantDetails from "../../components/ApplicantDetails/ApplicantDetails
 
 const EmploymentDetails = () => {
     const [isEdit, setIsEdit] = useState(false)
+    const [applicantEdit, setApplicantEdit] = useState(false)
     const { register, handleSubmit, control, formState: { errors }, reset } = useForm()
 
     const location = useLocation()
@@ -55,6 +56,7 @@ const EmploymentDetails = () => {
     const editJob = async (data) => {
         await axios.put('http://localhost:5000/jobs/' + job._id, data)
             .then((res) => {
+                console.log(res.data)
                 setIsEdit(false)
                 setJob(res.data)
             }).catch((error) => {
@@ -64,6 +66,7 @@ const EmploymentDetails = () => {
 
     const handleClickApplicant = (applicant) => {
         setApplicantDetails(applicant)
+        setApplicantEdit(false)
     }
     return (
         <>
@@ -108,6 +111,10 @@ const EmploymentDetails = () => {
                                 <button type="button" onClick={() => append("")}>Add Tag</button>
                                 {errors.tags && <p>At least one tag is required</p>}
                             </div>
+                            <div>
+                                <label htmlFor="appliable">Appliable</label>
+                                <input type="checkbox" name="appliable" id="appliable" defaultChecked={job.appliable} {...register("appliable")} />
+                            </div>
                             <button onClick={() => setIsEdit(false)}>Cancel</button>
                             <button type="submit">Submit</button>
                         </form> :
@@ -117,13 +124,19 @@ const EmploymentDetails = () => {
                             <p>Location: {job.location}</p>
                             <p>Salary: {job.salary}</p>
                             <p>Tags: {job.tags.join(", ")}</p>
+                            <p>Appliable: {job.appliable ? "Yes" : "No"}</p>
                             <button onClick={() => setIsEdit(true)}>Edit</button>
                         </div>
                     }
                     <ApplicantList job={job} handleClickApplicant={handleClickApplicant} />
 
                     {applicantDetails && (
-                        <ApplicantDetails jobID={job._id} applicantDetails={applicantDetails} setApplicantDetails={setApplicantDetails} />
+                        <ApplicantDetails
+                            jobID={job._id}
+                            applicantDetails={applicantDetails}
+                            setApplicantDetails={setApplicantDetails}
+                            applicantEdit={applicantEdit}
+                            setApplicantEdit={setApplicantEdit} />
                     )}
                 </>
             )}

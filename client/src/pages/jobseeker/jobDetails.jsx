@@ -52,30 +52,31 @@ const JobDetails = () => {
             {data && (
                 <>
                     {hasApplied ? <div>Already applied</div> :
-                        <form onSubmit={handleSubmit(applyJob)}>
-                            <input type="hidden" name="applicantID" value={data._id} {...register("applicantID")} />
-                            <div>{data.name}</div>
-                            <input type="hidden" name="name" value={data.name}  {...register("name")} />
+                        job.appliable === false ? <div>Not appliable</div> :
+                            <form onSubmit={handleSubmit(applyJob)}>
+                                <input type="hidden" name="applicantID" value={data._id} {...register("applicantID")} />
+                                <div>{data.name}</div>
+                                <input type="hidden" name="name" value={data.name}  {...register("name")} />
 
-                            <div>{data.email}</div>
-                            <input type="hidden" name="email" value={data.email} {...register("email")} />
+                                <div>{data.email}</div>
+                                <input type="hidden" name="email" value={data.email} {...register("email")} />
 
-                            <input type="hidden" name="status" value="Applied" {...register("status")} />
-                            <input type="hidden" name="phone" value={data.phone} {...register("phone")} />
-                            <input type="hidden" name="skills" value={data.skills} {...register("tags")} />
-                            <textarea name="coverLetter" id="coverLetter" cols="30" rows="10" {...register("coverLetter")}></textarea>
-                            {data.resumes.map((resume, index) => (
-                                //TODO add onClick to redirect to PDF view
-                                <div key={index}>
-                                    <input type="radio" name="resume" value={JSON.stringify({ resumeFile: resume.resumeFile, resumeName: resume.resumeName })} {...register("resume", { required: true })} />
-                                    <div>{resume.resumeName}</div>
-                                    {errors.resume?.type === 'required' && <p>Resume is required</p>}
-                                </div>
+                                <input type="hidden" name="status" value="Applied" {...register("status")} />
+                                <input type="hidden" name="phone" value={data.phone} {...register("phone")} />
+                                <input type="hidden" name="skills" value={data.skills} {...register("tags")} />
+                                <textarea name="coverLetter" id="coverLetter" cols="30" rows="10" {...register("coverLetter")}></textarea>
+                                {data.resumes.map((resume, index) => (
+                                    //TODO add onClick to redirect to PDF view
+                                    <div key={index}>
+                                        <input type="radio" name="resume" value={JSON.stringify({ resumeFile: resume.resumeFile, resumeName: resume.resumeName })} {...register("resume", { required: true })} />
+                                        <div>{resume.resumeName}</div>
+                                        {errors.resume?.type === 'required' && <p>Resume is required</p>}
+                                    </div>
 
-                            ))}
-                            <button type="submit">Apply</button>
+                                ))}
+                                <button type="submit">Apply</button>
 
-                        </form>
+                            </form>
 
                     }
                 </>
