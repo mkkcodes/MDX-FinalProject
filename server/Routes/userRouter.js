@@ -49,6 +49,7 @@ userRouter.put('/image/:id', uploadImage.single('image'), async (req, res) => {
             } else {
                 const challenge = user.challenges.find(challenge => challenge.name === 'Challenge 1')
                 challenge.progressStatus += 1
+                challenge.completionDate = Date.now()
                 const badge = challenge.rewardBadgeID
                 const badgeData = await Badge.findById(badge)
                 user.badges.push({
@@ -59,6 +60,15 @@ userRouter.put('/image/:id', uploadImage.single('image'), async (req, res) => {
                     dateEarned: Date.now()
                 })
                 user.rewardPoints += 10
+                user.notifications.push({
+                    title: 'Challenge 1 Completed!',
+                    message: 'You have changed a profile picture and earned a badge!',
+                    date: Date.now()
+                }, {
+                    title: 'Reward Points!',
+                    message: 'You have earned 10 reward points for completing a challenge!',
+                    date: Date.now()
+                })
             }
         }
         user.image = req.file.location || user.image
@@ -104,9 +114,23 @@ userRouter.post('/:id/resume', uploadPdf.single('resume'), async (req, res) => {
                 icon: badgeData.icon,
                 dateEarned: Date.now()
             })
+            user.rewardPoints += 10
+            user.notifications.push({
+                title: 'Challenge 2 Completed!',
+                message: 'You have uploaded a CV and earned a badge!',
+                date: Date.now()
+            }, {
+                title: 'Reward Points!',
+                message: 'You have earned 10 reward points for completing a challenge!',
+                date: Date.now()
+            })
         }
         user.rewardPoints += 10
-
+        user.notifications.push({
+            title: 'Reward Points!',
+            message: 'You have earned 10 reward points for uploading a CV!',
+            date: Date.now()
+        })
         const updatedUser = await user.save()
         res.status(200).json(updatedUser)
     } else {

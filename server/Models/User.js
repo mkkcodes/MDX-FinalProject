@@ -74,10 +74,20 @@ const userSchema = new mongoose.Schema({
             },
         }
     ],
-    resumeReward: {
-        type: Boolean,
-        default: false
-    }
+    notifications: [
+        {
+            title: String,
+            message: String,
+            date: {
+                type: Date,
+                default: Date.now
+            },
+            isNotOpened: {
+                type: Boolean,
+                default: true
+            }
+        }
+    ]
 })
 
 

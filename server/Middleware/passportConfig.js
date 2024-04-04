@@ -2,7 +2,7 @@ const passport = require('passport');
 const LocalStrategy = require('passport-local').Strategy;
 const User = require('../Models/User');
 const Recruiter = require('../Models/Recruiter');
-const challenges = require('../Data/challenges');
+const challenges = require('../data/challenges');
 
 passport.use(
     "local-signup",

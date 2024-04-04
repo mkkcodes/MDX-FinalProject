@@ -3,15 +3,16 @@ import useFetch from "../../hooks/useFetch";
 import Navigation from "../../components/Navigation/jobseeker";
 import { useFieldArray, useForm } from "react-hook-form";
 import axios from "axios";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
+import { UserContext } from "../../context/userContext";
+import Notifications from "../../components/Notifications/Notifications";
 
 const Profile = () => {
     const { user } = useAuth()
-    const { data, loading, error } = useFetch(`http://localhost:5000/users/${user}`)
+    const { userData, setUserData } = useContext(UserContext)
     const { register: register1, handleSubmit: handleSubmit1, control, formState: { errors: errors1 }, reset } = useForm()
     const { register: register2, handleSubmit: handleSubmit2, formState: { errors: errors2 }, reset: reset2 } = useForm()
     const { register: register3, handleSubmit: handleSubmit3, formState: { errors: errors3 } } = useForm()
-    const [userData, setUserData] = useState({})
     const [isEdit, setIsEdit] = useState(false)
     const [formImage, setFormImage] = useState(null)
     const { fields, append, remove } = useFieldArray({
@@ -20,14 +21,13 @@ const Profile = () => {
     });
 
     useEffect(() => {
-        if (data) {
-            setUserData(data)
-            setFormImage(data.image)
+        if (userData) {
+            setFormImage(userData.image)
             reset({
-                skills: data.skills
+                skills: userData.skills
             })
         }
-    }, [data])
+    }, [userData])
 
 
     const uploadResume = async (data) => {
@@ -82,8 +82,6 @@ const Profile = () => {
     return (
         <>
             <Navigation />
-            {loading && <p>Loading...</p>}
-            {error && <p>Error: {error.message}</p>}
             {userData && (
                 <div>
                     {isEdit ? (
@@ -168,6 +166,7 @@ const Profile = () => {
                             <img src={challenge.rewardBadgeID.icon} alt={challenge.rewardBadgeID.name} />
                         </div>
                     ))}
+                    {userData.notifications && <Notifications notifications={userData.notifications} />}
                 </div>
             )}
         </>

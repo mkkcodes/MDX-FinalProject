@@ -3,6 +3,7 @@ const jobRouter = app.Router()
 const Job = require('../Models/Job')
 const Recruiter = require('../Models/Recruiter')
 const User = require('../Models/User')
+const Badge = require('../Models/Badge')
 
 //GET route to get all the jobs
 jobRouter.get('/', async (req, res) => {
@@ -103,7 +104,42 @@ jobRouter.put('/application/:id', async (req, res) => {
         salary: job.salary,
         status: req.body.status,
     })
+    const challenge = user.challenges.find(challenge => challenge.name === 'Challenge 3')
+    if (challenge.progressStatus + 1 === 3 && challenge.completionDate === null) {
+        const badge = challenge.rewardBadgeID
+        const badgeData = await Badge.findById(badge)
+        user.badges.push({
+            badgeID: badge,
+            name: badgeData.name,
+            description: badgeData.description,
+            icon: badgeData.icon,
+            dateEarned: Date.now()
+        })
+        user.rewardPoints += 10
+        user.notifications.push(
+            {
+                title: 'Challenge 3 Completed!',
+                message: 'You have applied for 3 jobs and earned a badge!',
+                date: Date.now()
+            },
+            {
+                title: 'Reward Points!',
+                message: 'You have earned 10 reward points for completing a challenge!',
+                date: Date.now()
+            }
+        )
+    }
+
     user.rewardPoints += job.rewardPoints
+    user.notifications.push({
+        title: 'Job Application',
+        message: `You have applied for the job ${job.title}`,
+        date: Date.now()
+    }, {
+        title: 'Reward Points!',
+        message: `You have earned ${job.rewardPoints} reward points for applying for the job ${job.title}`,
+        date: Date.now()
+    })
     try {
         const updatedJob = await job.save()
         const updatedUser = await user.save()
