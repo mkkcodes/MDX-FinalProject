@@ -20,6 +20,12 @@ const Navigation = () => {
                         <Link to="/jobseeker/profile">Profile</Link>
                     </li>
                     <li>
+                        <Link to="/jobseeker/leaderboard">Leaderboard</Link>
+                    </li>
+                    <li>
+                        <Link to="/jobseeker/challenges">Challenges</Link>
+                    </li>
+                    <li>
                         <button onClick={logout}>Logout</button>
                     </li>
 

@@ -12,6 +12,7 @@ const recruiterSchema = new mongoose.Schema({
         type: String,
         required: [true, 'Password is required']
     },
+    phone: String,
     location: String,
     description: String,
     image: {

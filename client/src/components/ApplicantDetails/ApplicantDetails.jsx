@@ -3,7 +3,7 @@ import { useState } from "react"
 import { useForm } from "react-hook-form"
 
 const ApplicantDetails = ({ jobID, applicantDetails, setApplicantDetails, applicantEdit, setApplicantEdit }) => {
-    const { register, handleSubmit, formState: { errors } } = useForm()
+    const { register, handleSubmit, formState: { errors }, reset } = useForm()
 
     const updateStatus = async (data) => {
         await axios.put('http://localhost:5000/jobs/status/' + jobID, {
@@ -15,6 +15,15 @@ const ApplicantDetails = ({ jobID, applicantDetails, setApplicantDetails, applic
             setApplicantEdit(false)
         }).catch((error) => {
             console.log(error)
+        })
+    }
+
+    const handleEdit = () => {
+        setApplicantEdit(true)
+        reset({
+            applicantID: applicantDetails.applicantID,
+            status: applicantDetails.status,
+            message: applicantDetails.message
         })
     }
     return (
@@ -46,7 +55,7 @@ const ApplicantDetails = ({ jobID, applicantDetails, setApplicantDetails, applic
                 ) : (
                     <>
                         <div>Status: {applicantDetails.status}</div>
-                        <button onClick={() => setApplicantEdit(true)}>Edit</button>
+                        <button onClick={handleEdit}>Edit</button>
                     </>
                 )}
             </form>

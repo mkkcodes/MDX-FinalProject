@@ -10,6 +10,20 @@ userRouter.get('/', async (req, res) => {
     res.status(200).json(users)
 })
 
+//GET route to get all users sorted by reward points
+userRouter.get('/leaderboard', async (req, res) => {
+    let users = await User.find().sort({ rewardPoints: -1 })
+    users = users.map(user => {
+        return {
+            _id: user._id,
+            name: user.name,
+            rewardPoints: user.rewardPoints,
+            badgeCount: user.badges.length
+        }
+    })
+    res.status(200).json(users)
+})
+
 // GET route to get a single user
 userRouter.get('/:userId', async (req, res) => {
     const { userId } = req.params

@@ -14,6 +14,9 @@ import JobDetails from './pages/jobseeker/jobDetails.jsx'
 import MyJobs from './pages/recruiter/myjobs.jsx'
 import EmploymentDetails from './pages/recruiter/employmentDetails.jsx'
 import AppliedJobs from './pages/jobseeker/appliedJobs.jsx'
+import RecruiterProfile from './pages/recruiter/profile.jsx'
+import Leaderboard from './pages/jobseeker/leaderboard.jsx'
+import Challenges from './pages/recruiter/challenges.jsx'
 
 
 const App = () => {
@@ -29,11 +32,14 @@ const App = () => {
                     <Route path="profile" element={<Profile />} />
                     <Route path="jobs/:id" element={<JobDetails />} />
                     <Route path="applied-jobs" element={<AppliedJobs />} />
+                    <Route path="leaderboard" element={<Leaderboard />} />
+                    <Route path="challenges" element={<Challenges />} />
                 </Route>
                 <Route path="/recruiter/login" element={<RLogin />} />
                 <Route path="/recruiter/register" element={<RRegister />} />
                 <Route path="/recruiter" element={<RecruiterPrivateRoute />}>
                     <Route path="" element={<RHome />} />
+                    <Route path="profile" element={<RecruiterProfile />} />
                     <Route path="post-jobs" element={<PostJob />} />
                     <Route path="my-jobs" element={<MyJobs />} />
                     <Route path="jobs/:id" element={<EmploymentDetails />} />
