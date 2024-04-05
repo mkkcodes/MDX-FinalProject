@@ -1,0 +1,46 @@
+@import '../../styles/variables';
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+}
+
+.tag {
+    padding: .4rem;
+    margin: 0 .3rem;
+    border-radius: 5px;
+    font-size: .7rem;
+
+    &.color0 {
+        background-color: #EFFCF6;
+        color: #27AB83;
+        border: 1px solid #27AB83;
+    }
+
+    &.color1 {
+        background-color: #FFE8D9;
+        color: #F35627;
+        border: 1px solid #F35627;
+    }
+
+    &.color2 {
+        background-color: #F5F7FA;
+        color: #0967D2;
+        border: 1px solid #0967D2;
+    }
+
+    &.color3 {
+        background-color: #FEFBEE;
+        color: #E9B949;
+        border: 1px solid #E9B949;
+    }
+
+}
+
+.jobImage {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 100px;
+}

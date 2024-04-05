@@ -15,7 +15,6 @@ const jobSchema = new mongoose.Schema({
         name: String,
         location: String,
         image: String,
-
     },
     applicants: [{
         applicantID: mongoose.Schema.Types.ObjectId,

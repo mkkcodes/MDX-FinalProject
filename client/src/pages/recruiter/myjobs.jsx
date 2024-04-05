@@ -1,26 +1,48 @@
 
 import JobList from "../../components/Job/JobList";
 
-import { useContext } from "react";
-import { JobContext } from "../../context/jobContext";
 import { useNavigate } from "react-router-dom";
 import useFetch from "../../hooks/useFetch";
 import { useAuth } from "../../hooks/useAuth";
+import Navigation from "../../components/Navigation/recruiter";
+import { useEffect, useState } from "react";
 const MyJobs = () => {
     const navigate = useNavigate()
     const { user } = useAuth()
     const { data, loading, error } = useFetch('http://localhost:5000/jobs/recruiter/' + user)
+    const [jobs, setJobs] = useState()
+    useEffect(() => {
+        if (data) {
+            setJobs(data)
+        }
+    }, [data])
     const handleJobClick = (job) => {
         navigate("/recruiter/jobs/" + job._id, { state: { job } })
     }
+
+    const handleSearch = (e) => {
+        const filteredJobs = data.filter(job => {
+            return job.title.toLowerCase().includes(e.target.value.toLowerCase())
+                || job.tags.some((tag) => tag.toLowerCase().includes(e.target.value.toLowerCase()))
+        })
+        setJobs(filteredJobs)
+    }
+
     return (
         <>
-            <h1>My Jobs</h1>
+            <Navigation />
+
             {loading && <p>Loading...</p>}
             {error && <p>{error}</p>}
-            {data && data.map((job, index) => (
-                <JobList key={index} job={job} handleJobClick={handleJobClick} />
-            ))}
+            {jobs &&
+                <div className="container">
+                    <h1>My Jobs</h1>
+                    <input type="text" onChange={handleSearch} />
+                    {jobs.map((job, index) => (
+                        <JobList key={index} job={job} handleJobClick={handleJobClick} />
+                    ))}
+                </div>
+            }
         </>
     );
 }

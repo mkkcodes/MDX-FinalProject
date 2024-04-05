@@ -82,25 +82,30 @@ const Profile = () => {
     return (
         <>
             <Navigation />
+
             {userData && (
-                <div>
+                <div className="container">
                     {isEdit ? (
                         <>
-                            <button onClick={() => { setIsEdit(false); setFormImage(userData.image) }}>Cancel</button>
-                            {/* Update normal information */}
+                            <form onSubmit={handleSubmit3(updateProfileImage)}>
+                                <img src={formImage} alt={userData.name} />
+                                <input type="file" name="image" id="image" {...register3("image", { required: true })} onChange={(e) => setFormImage(URL.createObjectURL(e.target.files[0]))} />
+                                {errors3.image?.type === "required" && <p>Image is required</p>}
+                                <button type="submit">Upload</button>
+                            </form>
                             <form onSubmit={handleSubmit1(updateUser)}>
-                                <div>
+                                <div className="form-group">
                                     <label htmlFor="name">Name</label>
                                     <input type="text" name="name" id="name" defaultValue={userData.name} {...register1("name", { required: true })} />
                                 </div>
-                                <div>
+                                <div className="form-group">
                                     <p>{userData.email}</p>
                                 </div>
-                                <div>
+                                <div className="form-group">
                                     <label htmlFor="phone">Phone</label>
                                     <input type="number" name="phone" id="phone" defaultValue={userData.phone} {...register1("phone")} />
                                 </div>
-                                <div>
+                                <div className="form-group">
                                     <label htmlFor="skills">Skills</label>
                                     {fields.map((item, index) => (
                                         <div key={item.id}>
@@ -108,39 +113,32 @@ const Profile = () => {
                                             <button type="button" onClick={() => remove(index)}>Remove</button>
                                         </div>
                                     ))}
-                                    <button type="button" onClick={() => append('')}>Add Skill</button>
+                                    <div>
+                                        <button type="button" onClick={() => append('')}>Add Skill</button>
+                                    </div>
                                 </div>
-                                <button type="submit">Submit</button>
+                                <button type="submit" className="btn-submit">Submit</button>
                             </form>
-                            {/* Upload new resume */}
                             <form onSubmit={handleSubmit2(uploadResume)}>
+                                <label htmlFor="resume">Resume</label>
                                 <input type="file" name="resume" id="resume" {...register2("resume", { required: true })} />
                                 {errors2.resume?.type === "required" && <p>Resume is required</p>}
-                                <button type="submit">Submit</button>
+                                <button type="submit" className="btn-submit">Submit</button>
                             </form>
+                            <button onClick={() => { setIsEdit(false); setFormImage(userData.image) }}>Cancel</button>
                         </>
                     ) : (
                         <>
-                            <button onClick={() => setIsEdit(true)}>Edit</button>
+                            <img src={userData.image} alt="profile" />
                             <p>Name: {userData.name}</p>
                             <p>Email : {userData.email}</p>
                             <p>Phone: {userData.phone}</p>
                             <p>Skills: {userData.skills?.length > 0 ? userData.skills.join(", ") : userData.skills}</p>
+                            <p>Reward points: {userData.rewardPoints}</p>
+                            <p>Token points: {userData.tokenPoints}</p>
+                            <button onClick={() => setIsEdit(true)}>Edit</button>
                         </>
                     )}
-                    <p>Reward points: {userData.rewardPoints}</p>
-                    <p>Token points: {userData.tokenPoints}</p>
-                    <form onSubmit={handleSubmit3(updateProfileImage)}>
-                        <img src={formImage} alt={userData.name} />
-                        {isEdit &&
-                            <>
-                                <input type="file" name="image" id="image" {...register3("image", { required: true })} onChange={(e) => setFormImage(URL.createObjectURL(e.target.files[0]))} />
-                                {errors3.image?.type === "required" && <p>Image is required</p>}
-                                <button type="submit">Upload</button>
-                            </>
-                        }
-
-                    </form>
                     {userData.resumes && userData.resumes.map((resume, index) => (
                         <div key={index}>
                             <a href={resume.resumeFile}>{resume.resumeName}</a>

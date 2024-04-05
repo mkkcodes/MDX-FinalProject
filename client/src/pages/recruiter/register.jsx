@@ -1,32 +1,33 @@
 import { useForm } from 'react-hook-form'
 import { useAuth } from '../../hooks/useAuth';
+import styles from './recruiter.module.scss'
 
 const RRegister = () => {
     const { register, handleSubmit, formState: { errors } } = useForm()
     const { registerRecruiter } = useAuth()
     return (
-        <>
+        <div className="container">
             <h1>Recruiter Register</h1>
-            <form onSubmit={handleSubmit(registerRecruiter)}>
-                <div>
+            <form className={styles.register} onSubmit={handleSubmit(registerRecruiter)}>
+                <div className='form-group'>
                     <label htmlFor="name">Name</label>
                     <input type="text" name="name" {...register("name", { required: true })} />
                     {errors.name?.type === 'required' && <p>Name is required</p>}
                 </div>
-                <div>
+                <div className='form-group'>
                     <label htmlFor="email">Email</label>
                     {/* TODO add email validation */}
                     <input type="email" name="email" {...register("email", { required: true })} />
                     {errors.email?.type === 'required' && <p>Email is required</p>}
                 </div>
-                <div>
+                <div className='form-group'>
                     <label htmlFor="password">Password</label>
                     <input type="password" name="password" {...register("password", { required: true })} />
                     {errors.password?.type === 'required' && <p>Password is required</p>}
                 </div>
-                <button type="submit">Register</button>
+                <button className="btn-submit" type="submit">Register</button>
             </form>
-        </>
+        </div>
     );
 }
 

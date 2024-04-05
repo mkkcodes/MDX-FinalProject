@@ -1,0 +1,34 @@
+@import '../../styles/variables';
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background-color: #fff;
+}
+
+.navList {
+    list-style-type: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.navItems>* {
+    &:hover {
+        color: $primary-clr-hover;
+    }
+}
+
+.active {
+    text-decoration: underline 3px $primary-clr-hover;
+}
+
+.logout {
+    color: $primary-clr;
+    font-weight: $fw-medium;
+    background-color: #fff;
+    cursor: pointer;
+}

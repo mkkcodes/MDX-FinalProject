@@ -33,7 +33,7 @@ const Jobs = () => {
             {loading && <p>Loading...</p>}
             {error && <p>Error: {error.message}</p>}
             {jobs && (
-                <div>
+                <div className="container">
                     <input type="text" onChange={handleSearch} />
                     {jobs.map((job, index) => (
                         <JobList key={index} job={job} handleJobClick={handleJobClick} />

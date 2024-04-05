@@ -17,7 +17,7 @@ import AppliedJobs from './pages/jobseeker/appliedJobs.jsx'
 import RecruiterProfile from './pages/recruiter/profile.jsx'
 import Leaderboard from './pages/jobseeker/leaderboard.jsx'
 import Challenges from './pages/recruiter/challenges.jsx'
-
+import './styles/app.scss'
 
 const App = () => {
 

@@ -12,12 +12,12 @@ const AppliedJobs = () => {
         setDetail(job)
     }
     return (
-        <>
+        <div className="container">
             <h1>Applied Jobs</h1>
             {loading && <p>Loading...</p>}
             {error && <p>Error: {error}</p>}
             {data && data.map((job, index) => (
-                <div key={index} onClick={() => showJobDetails(job)}>
+                <div key={index} onClick={() => showJobDetails(job)} className="card">
                     <h2>{job.jobTitle}</h2>
                     <p>{job.recruiterName}</p>
                     <p>{job.location}</p>
@@ -26,7 +26,7 @@ const AppliedJobs = () => {
                 </div>
             ))}
             {detail && (
-                <>
+                <div className="card">
                     <h2>{detail.jobTitle}</h2>
                     <p>{detail.recruiterName}</p>
                     <div>{parse(detail.description)}</div>
@@ -35,9 +35,9 @@ const AppliedJobs = () => {
                     <p>{detail.salary}</p>
                     <p>{detail.status}</p>
                     <p>{detail.message}</p>
-                </>
+                </div>
             )}
-        </>
+        </div>
     );
 }
 
