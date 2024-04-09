@@ -158,4 +158,18 @@ userRouter.delete('/:id/resume/:resumeId', async (req, res) => {
 })
 
 
+//PUT route to update user noti status
+userRouter.put('/notification/:id', async (req, res) => {
+    const user = await User.findById(req.params.id)
+    if (user) {
+        user.notifications.forEach(notification => {
+            notification.isNotOpened = false;
+        });
+        const updatedUser = await user.save();
+        res.status(200).json(updatedUser);
+    } else {
+        res.status(404).send('User not found')
+    }
+})
+
 module.exports = userRouter

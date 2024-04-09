@@ -68,6 +68,129 @@ body {
     gap: 4rem;
 }
 
+.p-1 {
+    padding: .5rem;
+}
+
+.p-2 {
+    padding: 1rem;
+}
+
+.p-3 {
+    padding: 1.25rem;
+}
+
+.pt-2 {
+    padding-top: 1rem;
+}
+
+.pl-1 {
+    padding-left: 1rem;
+}
+
+.pl-2 {
+    padding-left: 1.25rem;
+}
+
+.pr-1 {
+    padding-right: .5rem;
+}
+
+.pr-2 {
+    padding-right: 1.25rem;
+}
+
+/* padding and margin */
+
+.m-1 {
+    margin: .5rem;
+}
+
+.m-2 {
+    margin: 1rem;
+}
+
+.m-3 {
+    margin: 1.25rem;
+}
+
+.mt-2 {
+    margin-top: 1rem;
+}
+
+.mt-5 {
+    margin-top: 5rem;
+}
+
+.mb-1 {
+    margin-bottom: 1rem;
+}
+
+.mb-2 {
+    margin-bottom: 2rem;
+}
+
+.mb-3 {
+    margin-bottom: 3rem;
+}
+
+.ml-1 {
+    margin-left: 1rem;
+}
+
+.m-auto {
+    margin: auto;
+}
+
+//fonts
+.text-12 {
+    font-size: 12px;
+}
+
+.text-14 {
+    font-size: $fs-14;
+}
+
+.text-16 {
+    font-size: $fs-16;
+}
+
+.text-20 {
+    font-size: $fs-20;
+}
+
+.text-24 {
+    font-size: $fs-24;
+}
+
+.text-32 {
+    font-size: $fs-32;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.fw-500 {
+    font-weight: $fw-medium;
+}
+
+.fw-700 {
+    font-weight: $fw-semibold;
+}
+
+.fw-900 {
+    font-weight: $fw-bold;
+}
+
 a,
 .link {
     text-decoration: none;
@@ -96,7 +219,8 @@ form {
     box-shadow: $box-shadow;
 }
 
-input {
+input,
+textarea {
     padding: .5rem;
     border-radius: .2rem;
     border: 1px solid $light-clr;
@@ -108,10 +232,38 @@ input {
     }
 }
 
+input[type="file"]::file-selector-button {
+    background-color: #fff;
+    color: $primary-clr;
+    border-radius: 5px;
+    padding: .5rem;
+    outline: none;
+    border: 2px solid $primary-clr;
+}
+
+input[type="file"] {
+    border: none;
+}
+
+input[type="file"],
+input[type="radio"],
+input[type="checkbox"] {
+    padding: .5rem;
+    border-radius: .2rem;
+    border: 1px solid $light-clr;
+    outline: none;
+
+    &:focus {
+        outline: none;
+        border: none;
+    }
+}
+
 button {
     outline: none;
-    padding: .5rem;
+    padding: .6rem;
     border: none;
+    cursor: pointer;
 }
 
 
@@ -125,6 +277,16 @@ button {
     }
 }
 
+.btn-danger {
+    color: $primary-light-text;
+    font-weight: 500;
+    background-color: rgb(255, 46, 46);
+
+    &:hover {
+        background-color: rgba(255, 0, 0, 0.8);
+    }
+
+}
 
 .container {
     padding: 1.5rem;
@@ -151,4 +313,10 @@ button {
 .icon,
 .logo {
     cursor: pointer;
+}
+
+.searchbar {
+    padding: .8rem;
+    width: 100%;
+    margin-bottom: 1rem;
 }

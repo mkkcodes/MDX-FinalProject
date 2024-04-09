@@ -1,0 +1,160 @@
+@import '../../../styles/variables';
+
+.formGap>* {
+    margin-bottom: 20px;
+}
+
+.imageContainer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    background: linear-gradient(90deg, #E0ECFC 0%, #F2E4F5 100%);
+    padding: 1rem;
+}
+
+.profile {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+
+.image {
+    width: 100%;
+    max-width: 200px;
+    min-width: 100px;
+    border-radius: 50%;
+    margin: 0 auto;
+    border: 2px solid $light-clr;
+}
+
+.info {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+    text-align: center;
+    width: 100%;
+    padding: 0 20px;
+    max-width: 700px;
+    background-color: #fff;
+    box-shadow: $box-shadow;
+    border-radius: 10px;
+    padding: 250px 2rem 2rem;
+}
+
+.infoItems {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding: 10px 0;
+    text-align: right;
+    border-bottom: 2px solid $light-clr;
+}
+
+.formImage {
+    width: 100%;
+    max-width: 100px;
+    min-width: 50px;
+    border-radius: 50%;
+    border: 2px solid $light-clr;
+    margin: auto;
+    margin-bottom: 1rem;
+    cursor: pointer;
+}
+
+.forms {
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.resumeLabel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border: 1px solid $light-clr;
+    margin: .5rem 0;
+}
+
+.resumeList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.cvBlock {
+    padding: .5rem;
+    background-color: #F35627;
+    color: #fff;
+}
+
+.skillItem {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: space-between;
+    padding: 1rem 0;
+    border-bottom: 2px solid $light-clr;
+}
+
+.skills {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+
+}
+
+.tag {
+    padding: .4rem;
+    margin: 0 .3rem;
+    border-radius: 5px;
+    font-size: .7rem;
+    cursor: pointer;
+
+    &.color0 {
+        background-color: #EFFCF6;
+        color: #27AB83;
+        border: 1px solid #27AB83;
+    }
+
+    &.color1 {
+        background-color: #FFE8D9;
+        color: #F35627;
+        border: 1px solid #F35627;
+    }
+
+    &.color2 {
+        background-color: #F5F7FA;
+        color: #0967D2;
+        border: 1px solid #0967D2;
+    }
+
+    &.color3 {
+        background-color: #FEFBEE;
+        color: #E9B949;
+        border: 1px solid #E9B949;
+    }
+
+}
+
+.badges {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    justify-items: center;
+    align-items: center;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.badgeIcon {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+}

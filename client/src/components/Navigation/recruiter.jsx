@@ -1,9 +1,13 @@
 import { Link, useMatch } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth'
 import styles from './nav.module.scss'
+import Sidebar from '../Sidebar/Sidebar'
+import { Menu as MenuIcon, Notifications as NotificationsIcon, Close as CloseIcon } from '@mui/icons-material';
+import { useState } from 'react';
 
 const Navigation = () => {
     const { logout } = useAuth()
+    const [sidebar, setSidebar] = useState(false)
     const routes = [
         { path: '/recruiter', name: 'Home' },
         { path: '/recruiter/profile', name: 'Profile' },
@@ -12,6 +16,7 @@ const Navigation = () => {
     ]
     return (
         <>
+            <Sidebar sidebar={sidebar} routes={routes} />
             <nav className={styles.navigation}>
                 <h2 className="logo">QuestCode</h2>
                 <ul className={styles.navList}>
@@ -25,6 +30,14 @@ const Navigation = () => {
                     })}
                     <li>
                         <button className={styles.logout} onClick={logout}>Logout</button>
+                    </li>
+                </ul>
+                <ul className={styles.mobileNav}>
+                    <li>
+                        {!sidebar ?
+                            <MenuIcon className={styles.muiIcon} onClick={() => setSidebar(!sidebar)} />
+                            : <CloseIcon className={styles.muiIcon} onClick={() => setSidebar(!sidebar)} />
+                        }
                     </li>
                 </ul>
             </nav>

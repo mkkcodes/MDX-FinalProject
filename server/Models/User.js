@@ -48,6 +48,7 @@ const userSchema = new mongoose.Schema({
                 type: Number,
                 default: 0
             },
+            processGoal: Number,
             completionDate: {
                 type: Date,
                 default: 0

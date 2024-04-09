@@ -4,6 +4,7 @@ import { useAuth } from "../../hooks/useAuth";
 import useFetch from "../../hooks/useFetch";
 import { useForm } from "react-hook-form";
 import axios from "axios";
+import styles from './recruiter.module.scss';
 
 const RecruiterProfile = () => {
     const { user } = useAuth()
@@ -45,6 +46,7 @@ const RecruiterProfile = () => {
             console.error(error)
         })
     }
+
     return (
         <>
             <Navigation />
@@ -53,52 +55,79 @@ const RecruiterProfile = () => {
             {recruiterData && (
                 <div>
                     {isEdit ? (
-                        <>
+                        <div className={styles.forms}>
                             <form onSubmit={handleSubmit1(changeImage)}>
-                                <img src={recruiterImage} alt="profile" />
-                                <input type="file" {...register1('image', { required: true })} onChange={(e) => setRecruiterImage(URL.createObjectURL(e.target.files[0]))} />
+                                <img className={styles.formImage} src={recruiterImage} alt="profile" />
+                                <input
+                                    type="file"
+                                    {...register1('image', { required: true })}
+                                    onChange={(e) => setRecruiterImage(URL.createObjectURL(e.target.files[0]))}
+                                    id="profile"
+                                    className="mt-2" />
                                 {error1.image?.type === "required" && <p>Image is required</p>}
-                                <button type="submit">Save</button>
+                                <button type="submit" className="btn-submit mt-2">Save</button>
+                                <button onClick={() => { setIsEdit(false); setRecruiterImage(recruiterData.image) }} className="mt-2">Cancel</button>
+
                             </form>
-                            <form onSubmit={handleSubmit(editRecruiter)}>
-                                <div>
+                            <form onSubmit={handleSubmit(editRecruiter)} className="mt-2">
+                                <div className="form-group">
                                     <label htmlFor="name">Name</label>
                                     <input type="text" id="name" {...register('name')} defaultValue={recruiterData.name} />
                                 </div>
-                                <div>
+                                <div className="form-group">
                                     <label htmlFor="email">Email</label>
                                     <input type="email" id="email" {...register('email')} defaultValue={recruiterData.email} />
                                 </div>
-                                <div>
+                                <div className="form-group">
                                     <label htmlFor="phone">Phone</label>
                                     <input type="number" id="phone" {...register('phone')} defaultValue={recruiterData.phone} />
                                 </div>
-                                <div>
+                                <div className="form-group">
                                     <label htmlFor="location">Location</label>
                                     <input type="text" id="location" {...register('location')} defaultValue={recruiterData.location} />
                                 </div>
-                                <div>
+                                <div className="form-group">
                                     <label htmlFor="description">Description</label>
                                     <textarea id="description" {...register('description')} defaultValue={recruiterData.description}></textarea>
                                 </div>
 
-                                <button type="submit">Save</button>
+                                <button type="submit" className="btn-submit">Save</button>
+                                <button onClick={() => { setIsEdit(false); setRecruiterImage(recruiterData.image) }} className="mt-2">Cancel</button>
                             </form>
-                            <button onClick={() => { setIsEdit(false); setRecruiterImage(recruiterData.image) }}>Cancel</button>
-                        </>
+                        </div>
                     ) : (
-                        <div>
-                            <img src={recruiterData.image} alt="profile" />
-                            <h1>Name: {recruiterData.name}</h1>
-                            <p>Email: {recruiterData.email}</p>
-                            <p>Phone: {recruiterData.phone}</p>
-                            <p>Location: {recruiterData.location}</p>
-                            <p>Description: {recruiterData.description}</p>
-                            <button onClick={() => setIsEdit(true)}>Edit</button>
+                        <div className="flex-column items-center">
+                            <div className={styles.imageContainer}>
+                                <img src={recruiterData.image} alt="profile" className={styles.image} />
+                            </div>
+                            <div className="flex justify-center mt-5">
+                                <h1>{recruiterData.name}</h1>
+                            </div>
+                            <div className={styles.info}>
+                                <div className={styles.infoItems}>
+                                    <p>Email</p>
+                                    <p> {recruiterData.email}</p>
+                                </div>
+                                <div className={styles.infoItems}>
+                                    <p>Phone </p>
+                                    <p> {recruiterData.phone}</p>
+                                </div>
+                                <div className={styles.infoItems}>
+                                    <p>Location </p>
+                                    <p> {recruiterData.location}</p>
+                                </div>
+                                <div className={styles.infoItems}>
+                                    <p>Description</p>
+                                    <p>{recruiterData.description}</p>
+                                </div>
+                                <button className="btn-submit mt-2" onClick={() => setIsEdit(true)}>Edit</button>
+                            </div>
+
                         </div>
                     )
                     }
-                </div>
+                </div >
+
             )}
         </>
     );

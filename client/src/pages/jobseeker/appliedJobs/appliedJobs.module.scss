@@ -1,0 +1,25 @@
+@import '../../../styles/variables.scss';
+
+.jobContainer {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.jobDesc {
+    width: 100%;
+    flex: 1;
+    height: 100%;
+}
+
+.detail {
+    position: relative;
+    flex: 2;
+}
+
+.close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    cursor: pointer;
+}

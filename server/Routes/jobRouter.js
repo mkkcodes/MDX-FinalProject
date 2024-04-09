@@ -106,6 +106,7 @@ jobRouter.put('/application/:id', async (req, res) => {
     })
     const challenge = user.challenges.find(challenge => challenge.name === 'Challenge 3')
     if (challenge.progressStatus + 1 === 3 && challenge.completionDate === null) {
+        challenge.progressStatus += 1
         const badge = challenge.rewardBadgeID
         const badgeData = await Badge.findById(badge)
         user.badges.push({
@@ -128,6 +129,8 @@ jobRouter.put('/application/:id', async (req, res) => {
                 date: Date.now()
             }
         )
+    } else {
+        challenge.progressStatus += 1
     }
 
     user.rewardPoints += job.rewardPoints

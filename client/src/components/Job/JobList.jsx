@@ -1,6 +1,6 @@
 import styles from './jobs.module.scss'
 
-const JobList = ({ job, handleJobClick }) => {
+const JobList = ({ job, handleJobClick, handleSearch }) => {
 
     return (
         <>
@@ -15,7 +15,12 @@ const JobList = ({ job, handleJobClick }) => {
                 </div>
                 <div className={styles.tags}>
                     {job.tags.map((tag, i) => (
-                        <div className={`${styles.tag} ${styles[`color${i % 4}`]}`} key={i}>{tag}</div>
+                        <div
+                            className={`${styles.tag} ${styles[`color${i % 4}`]}`}
+                            key={i}
+                            onClick={() => handleSearch(tag)}>
+                            {tag}
+                        </div>
                     ))}
                 </div>
             </div>

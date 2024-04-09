@@ -32,3 +32,47 @@
     background-color: #fff;
     cursor: pointer;
 }
+
+.notiButton {
+    position: relative;
+    cursor: pointer;
+}
+
+.notiBadge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: red;
+    color: #fff;
+    padding: 0.2rem 0.5rem;
+    border-radius: 50%;
+    font-size: 0.7rem;
+}
+
+.mobileNav {
+    display: none;
+}
+
+@media screen and (max-width: 768px) {
+    .navList {
+        display: none;
+    }
+
+    .navItems {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .mobileNav {
+        list-style-type: none;
+        display: flex;
+        justify-content: space-between;
+        gap: 2rem;
+    }
+
+}
+
+.muiIcon {
+    font-size: 1.8rem !important;
+    cursor: pointer;
+}

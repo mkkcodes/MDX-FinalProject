@@ -8,15 +8,14 @@ import Landing from './pages/Landing.jsx'
 import RecruiterPrivateRoute from './utils/RecruiterPrivateRoute.jsx'
 import RRegister from './pages/recruiter/register.jsx'
 import JRegister from './pages/jobseeker/register.jsx'
-import Profile from './pages/jobseeker/profile.jsx'
+import Profile from './pages/jobseeker/profile/profile.jsx'
 import PostJob from './pages/recruiter/postjob.jsx'
-import JobDetails from './pages/jobseeker/jobDetails.jsx'
 import MyJobs from './pages/recruiter/myjobs.jsx'
+import AppliedJobs from './pages/jobseeker/appliedJobs/appliedJobs.jsx'
 import EmploymentDetails from './pages/recruiter/employmentDetails.jsx'
-import AppliedJobs from './pages/jobseeker/appliedJobs.jsx'
 import RecruiterProfile from './pages/recruiter/profile.jsx'
 import Leaderboard from './pages/jobseeker/leaderboard.jsx'
-import Challenges from './pages/recruiter/challenges.jsx'
+import Notifications from './pages/jobseeker/notifications.jsx'
 import './styles/app.scss'
 
 const App = () => {
@@ -30,10 +29,9 @@ const App = () => {
                 <Route path="/jobseeker" element={<PrivateRoute />}>
                     <Route path="" element={<JHome />} />
                     <Route path="profile" element={<Profile />} />
-                    <Route path="jobs/:id" element={<JobDetails />} />
                     <Route path="applied-jobs" element={<AppliedJobs />} />
                     <Route path="leaderboard" element={<Leaderboard />} />
-                    <Route path="challenges" element={<Challenges />} />
+                    <Route path="notifications" element={<Notifications />} />
                 </Route>
                 <Route path="/recruiter/login" element={<RLogin />} />
                 <Route path="/recruiter/register" element={<RRegister />} />

@@ -1,0 +1,48 @@
+@import '../../styles/variables';
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -500px;
+    height: 100vh;
+    background-color: $primary-clr;
+    flex: 1;
+    max-width: 250px;
+    width: 100%;
+    transition: 0.5s ease-in-out;
+}
+
+.sidebarWrapper>* {
+    z-index: 2;
+}
+
+.sidebarItem {
+    display: flex;
+    gap: 1rem;
+    padding: 1.25rem 2rem;
+    border-bottom: 1px solid $light-clr;
+
+    a {
+        color: $primary-light-text;
+
+        &:hover {
+            color: $primary-light-text;
+        }
+    }
+
+    &:hover {
+        background-color: $primary-clr-hover;
+    }
+}
+
+.sidebarClicked {
+    position: fixed;
+    top: 0;
+    left: -0px;
+    height: 100vh;
+    background-color: $primary-clr;
+    flex: 1;
+    max-width: 250px;
+    width: 100%;
+    transition: 0.5s ease-in-out;
+}

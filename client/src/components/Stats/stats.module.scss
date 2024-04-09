@@ -1,0 +1,36 @@
+@import '../../styles/variables';
+
+
+.gamification {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-top: 20px;
+    background-color: #fff;
+    padding: 2rem;
+    box-shadow: $box-shadow;
+    border-radius: 10px;
+    width: 100%;
+    height: 100%;
+    max-width: 500px;
+}
+
+
+.challenges {
+    display: flex;
+    gap: .5rem;
+    padding-bottom: 2rem;
+    border-bottom: 2px solid $light-clr;
+}
+
+.circularProgressbar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: 0 auto;
+    flex: 1;
+}
+
+.challengeInfo {
+    flex: 3;
+}

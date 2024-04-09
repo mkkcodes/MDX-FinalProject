@@ -11,6 +11,7 @@ const MyJobs = () => {
     const { user } = useAuth()
     const { data, loading, error } = useFetch('http://localhost:5000/jobs/recruiter/' + user)
     const [jobs, setJobs] = useState()
+    const [searchValue, setSearchValue] = useState('')
     useEffect(() => {
         if (data) {
             setJobs(data)
@@ -20,10 +21,11 @@ const MyJobs = () => {
         navigate("/recruiter/jobs/" + job._id, { state: { job } })
     }
 
-    const handleSearch = (e) => {
+    const handleSearch = (search) => {
+        setSearchValue(search)
         const filteredJobs = data.filter(job => {
-            return job.title.toLowerCase().includes(e.target.value.toLowerCase())
-                || job.tags.some((tag) => tag.toLowerCase().includes(e.target.value.toLowerCase()))
+            return job.title.toLowerCase().includes(search.toLowerCase())
+                || job.tags.some((tag) => tag.toLowerCase().includes(search.toLowerCase()))
         })
         setJobs(filteredJobs)
     }
@@ -37,9 +39,17 @@ const MyJobs = () => {
             {jobs &&
                 <div className="container">
                     <h1>My Jobs</h1>
-                    <input type="text" onChange={handleSearch} />
+                    <div className="flex justify-center">
+                        <input
+                            type="text"
+                            value={searchValue}
+                            onChange={(e) => handleSearch(e.target.value)}
+                            className="searchbar"
+                            placeholder="Search for jobs"
+                        />
+                    </div>
                     {jobs.map((job, index) => (
-                        <JobList key={index} job={job} handleJobClick={handleJobClick} />
+                        <JobList key={index} job={job} handleJobClick={handleJobClick} handleSearch={handleSearch} />
                     ))}
                 </div>
             }
