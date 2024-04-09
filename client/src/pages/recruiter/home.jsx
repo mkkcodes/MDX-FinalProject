@@ -3,6 +3,7 @@ import Navigation from "../../components/Navigation/recruiter";
 import { useAuth } from "../../hooks/useAuth";
 import useFetch from "../../hooks/useFetch";
 import BarGraph from "../../components/BarGraph/BarGraph";
+import styles from './recruiter.module.scss'
 
 const RHome = () => {
     const { user } = useAuth()
@@ -21,18 +22,25 @@ const RHome = () => {
             {loading && <p>Loading...</p>}
             {error && <p>Error</p>}
             {recruiterData && (
-                <>
+                <div className="container">
                     <h1>Dashboard</h1>
-                    {recruiterData.jobs.map((job) => (
-                        <div key={job._id}>
-                            <h2>{job.title}</h2>
-                            <p>Applicants: {job.applicants.length}</p>
-                            <p>Reviewed: {job.applicants.filter(applicant => applicant.status === 'Reviewed').length}</p>
-                            <p>Shortlisted: {job.applicants.filter(applicant => applicant.status === 'Shortlisted').length}</p>
+                    <div className="flex justify-center gap-2">
+                        <div className={styles.dashboardItems}>
+                            {recruiterData.jobs.map((job) => (
+                                <div key={job._id} className={styles.dashboardItem}>
+                                    <h2>{job.title}</h2>
+                                    <p>Applicants: {job.applicants.length}</p>
+                                    <p>Reviewed: {job.applicants.filter(applicant => applicant.status === 'Reviewed').length}</p>
+                                    <p>Shortlisted: {job.applicants.filter(applicant => applicant.status === 'Shortlisted').length}</p>
+                                </div>
+                            ))}
                         </div>
-                    ))}
-                    <BarGraph recruiterData={recruiterData} />
-                </>
+                        <div className={styles.graphWrapper}>
+                            <BarGraph recruiterData={recruiterData} />
+                        </div>
+                    </div>
+
+                </div>
             )}
         </>
     );
