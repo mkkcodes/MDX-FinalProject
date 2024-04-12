@@ -18,7 +18,9 @@ userRouter.get('/leaderboard', async (req, res) => {
             _id: user._id,
             name: user.name,
             rewardPoints: user.rewardPoints,
-            badgeCount: user.badges.length
+            badgeCount: user.badges.length,
+            completedChallenges: user.challenges.filter(challenge => challenge.progressStatus === challenge.processGoal).length,
+            badges: user.badges,
         }
     })
     res.status(200).json(users)
@@ -63,11 +65,15 @@ userRouter.put('/image/:id', uploadImage.single('image'), async (req, res) => {
                 user.notifications.push({
                     title: 'Challenge 1 Completed!',
                     message: 'You have changed a profile picture and earned a badge!',
-                    date: Date.now()
+                    notiType: 'challenge success',
+                    date: Date.now(),
+                    isNotOpened: true
                 }, {
                     title: 'Reward Points!',
                     message: 'You have earned 10 reward points for completing a challenge!',
-                    date: Date.now()
+                    notiType: 'reward points',
+                    date: Date.now(),
+
                 })
             }
         }
@@ -118,10 +124,12 @@ userRouter.post('/:id/resume', uploadPdf.single('resume'), async (req, res) => {
             user.notifications.push({
                 title: 'Challenge 2 Completed!',
                 message: 'You have uploaded a CV and earned a badge!',
+                notiType: 'challenge success',
                 date: Date.now()
             }, {
                 title: 'Reward Points!',
                 message: 'You have earned 10 reward points for completing a challenge!',
+                notiType: 'reward points',
                 date: Date.now()
             })
         }
@@ -129,6 +137,7 @@ userRouter.post('/:id/resume', uploadPdf.single('resume'), async (req, res) => {
         user.notifications.push({
             title: 'Reward Points!',
             message: 'You have earned 10 reward points for uploading a CV!',
+            notiType: 'reward points',
             date: Date.now()
         })
         const updatedUser = await user.save()

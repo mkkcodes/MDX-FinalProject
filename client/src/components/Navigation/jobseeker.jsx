@@ -1,18 +1,22 @@
 import { Link, useMatch } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth';
 import styles from './nav.module.scss'
-import { useContext, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import NotificationList from '../Notifications/NotificationList';
 import { UserContext } from '../../context/userContext';
 import axios from 'axios';
 import { Menu as MenuIcon, Notifications as NotificationsIcon, Close as CloseIcon } from '@mui/icons-material';
 import Sidebar from '../Sidebar/Sidebar';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import { PopupContext } from '../../context/popupContext';
 
 const Navigation = () => {
     const { logout } = useAuth()
     const [isNotiOpen, setIsNotiOpen] = useState(false);
     const { userData, setUserData } = useContext(UserContext)
     const [sidebar, setSidebar] = useState(false)
+    const { isPopup, setIsPopup, notiData, setNotiData, notify } = useContext(PopupContext)
 
     const routes = [
         { path: '/jobseeker', name: 'Home' },
@@ -34,6 +38,70 @@ const Navigation = () => {
                 console.log(err)
             })
     }
+
+
+    useEffect(() => {
+        console.log(notiData)
+        if (notiData) {
+            notiData.map(noti => {
+                if (noti.notiType === 'challenge success') {
+                    toast(<div>
+                        <h3>{noti.title}</h3>
+                        <p>{noti.message}</p>
+                    </div>
+                        , {
+                            position: "top-right",
+                            autoClose: 5000,
+                            hideProgressBar: false,
+                            closeOnClick: true,
+                            pauseOnHover: true,
+                            draggable: true,
+                            progress: undefined,
+                            theme: "light",
+                        });
+                }
+                if (noti.notiType === 'reward points') {
+                    toast.info(
+                        <div>
+                            <h3>{noti.title}</h3>
+                            <p>{noti.message}</p>
+                        </div>
+                    ), {
+                        position: "top-right",
+                        autoClose: 5000,
+                        hideProgressBar: false,
+                        closeOnClick: true,
+                        pauseOnHover: true,
+                        draggable: true,
+                        progress: undefined,
+                        theme: "light",
+                    }
+                }
+                if (noti.notiType === 'job application') {
+                    toast.success(
+                        <div>
+                            <h3>{noti.title}</h3>
+                            <p>{noti.message}</p>
+                        </div>
+                    ), {
+                        position: "top-right",
+                        autoClose: 5000,
+                        hideProgressBar: false,
+                        closeOnClick: true,
+                        pauseOnHover: true,
+                        draggable: true,
+                        progress: undefined,
+                        theme: "light",
+                    }
+                }
+            })
+            setNotiData(null)
+        }
+
+        setIsPopup(false)
+
+    }, [notiData])
+
     return (
         <>
             <Sidebar sidebar={sidebar} routes={routes} />
@@ -76,6 +144,7 @@ const Navigation = () => {
                     <NotificationList notifications={userData.notifications} />
                 }
             </nav>
+            <ToastContainer />
         </>
     );
 }

@@ -7,7 +7,7 @@ const JLogin = () => {
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     return (
-        <div className="container">
+        <div className="containern flex-column gap-2 mt">
             <h1>Jobseeker Login</h1>
             <form className={styles.login}>
                 <div className="form-group">

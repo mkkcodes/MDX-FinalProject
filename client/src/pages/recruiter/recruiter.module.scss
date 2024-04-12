@@ -95,3 +95,20 @@
     margin: 0 auto;
     padding: 20px;
 }
+
+//employment details
+.jobInfo {
+    flex: 2;
+    width: 100%;
+    background-color: #fff;
+    padding: 2rem;
+    box-shadow: $box-shadow;
+}
+
+.applicant {
+    flex: 1;
+    width: 100%;
+    background-color: #fff;
+    padding: 2rem;
+    box-shadow: $box-shadow;
+}

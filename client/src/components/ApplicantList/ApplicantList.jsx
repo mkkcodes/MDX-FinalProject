@@ -1,20 +1,14 @@
-import { useForm } from 'react-hook-form'
-import axios from 'axios'
+import styles from './applicantlist.module.scss'
 import { useState } from 'react'
 
 const ApplicantList = ({ job, handleClickApplicant }) => {
-    const { register, handleSubmit, formState: { errors } } = useForm()
-    const [editIndex, setEditIndex] = useState(null);
-    const [jobData, setJobData] = useState(job)
-
-
     return (
         <>
-            {jobData.applicants && (
+            {job.applicants && (
                 <>
                     <h2>Applicants</h2>
-                    {jobData.applicants.map((applicant, index) => (
-                        <div key={index} onClick={() => handleClickApplicant(applicant)}>
+                    {job.applicants.map((applicant, index) => (
+                        <div key={index} onClick={() => handleClickApplicant(applicant)} className={styles.applicantList}>
                             <div>{applicant.name}</div>
                             <div>{applicant.email}</div>
                             <div>{applicant.status}</div>

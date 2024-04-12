@@ -6,6 +6,8 @@ import { useContext, useEffect, useState } from "react";
 import { UserContext } from "../../../context/userContext";
 import styles from './profile.module.scss';
 import Stats from "../../../components/Stats/Stats";
+import { PopupContext } from "../../../context/popupContext";
+import { findNewNotifications } from "../../../utils/newNotiFinder";
 
 const Profile = () => {
     const { user } = useAuth()
@@ -15,6 +17,8 @@ const Profile = () => {
     const { register: register3, handleSubmit: handleSubmit3, formState: { errors: errors3 } } = useForm()
     const [isEdit, setIsEdit] = useState(false)
     const [formImage, setFormImage] = useState(null)
+    const { setNotiData, setIsPopup } = useContext(PopupContext)
+
     const { fields, append, remove } = useFieldArray({
         control,
         name: "skills"
@@ -38,9 +42,12 @@ const Profile = () => {
                 'Content-Type': 'multipart/form-data'
             }
         }).then((res) => {
+            const newNotifications = findNewNotifications(userData.notifications, res.data.notifications);
             setUserData(res.data)
             reset2({ resume: '' })
             setIsEdit(false)
+            setNotiData(newNotifications.length > 0 && newNotifications)
+            setIsPopup(true)
         }).catch((error) => {
             console.error(error)
         })
@@ -73,8 +80,11 @@ const Profile = () => {
                 'Content-Type': 'multipart/form-data'
             }
         }).then((res) => {
+            const newNotifications = findNewNotifications(userData.notifications, res.data.notifications);
             setUserData(res.data)
             setIsEdit(false)
+            setNotiData(newNotifications.length > 0 && newNotifications)
+            setIsPopup(true)
         }).catch((error) => {
             console.error(error)
         })

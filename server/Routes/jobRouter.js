@@ -121,11 +121,13 @@ jobRouter.put('/application/:id', async (req, res) => {
             {
                 title: 'Challenge 3 Completed!',
                 message: 'You have applied for 3 jobs and earned a badge!',
+                type: 'challenge success',
                 date: Date.now()
             },
             {
                 title: 'Reward Points!',
                 message: 'You have earned 10 reward points for completing a challenge!',
+                type: 'reward points',
                 date: Date.now()
             }
         )
@@ -137,10 +139,14 @@ jobRouter.put('/application/:id', async (req, res) => {
     user.notifications.push({
         title: 'Job Application',
         message: `You have applied for the job ${job.title}`,
-        date: Date.now()
+        notiType: 'job application',
+        type: 'job application',
+        date: Date.now(),
     }, {
         title: 'Reward Points!',
         message: `You have earned ${job.rewardPoints} reward points for applying for the job ${job.title}`,
+        notiType: 'reward points',
+        type: 'reward points',
         date: Date.now()
     })
     try {

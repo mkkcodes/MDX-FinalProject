@@ -24,7 +24,7 @@ const RHome = () => {
             {recruiterData && (
                 <div className="container">
                     <h1>Dashboard</h1>
-                    <div className="flex justify-center gap-2">
+                    <div className="flex justify-center flex-wrap gap-2">
                         <div className={styles.dashboardItems}>
                             {recruiterData.jobs.map((job) => (
                                 <div key={job._id} className={styles.dashboardItem}>

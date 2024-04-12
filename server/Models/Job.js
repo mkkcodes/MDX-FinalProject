@@ -16,6 +16,17 @@ const jobSchema = new mongoose.Schema({
         location: String,
         image: String,
     },
+    location: String,
+    tags: [String],
+    salary: String,
+    appliable: {
+        type: Boolean,
+        default: true
+    },
+    rewardPoints: {
+        type: Number,
+        default: 10
+    },
     applicants: [{
         applicantID: mongoose.Schema.Types.ObjectId,
         name: String,
@@ -28,17 +39,7 @@ const jobSchema = new mongoose.Schema({
         resumeFile: String,
         resumeName: String
     }],
-    location: String,
-    tags: [String],
-    salary: String,
-    appliable: {
-        type: Boolean,
-        default: true
-    },
-    rewardPoints: {
-        type: Number,
-        default: 10
-    }
+
 })
 
 const Job = mongoose.model('Job', jobSchema)

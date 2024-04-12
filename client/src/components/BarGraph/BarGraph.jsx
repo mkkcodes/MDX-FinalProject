@@ -21,7 +21,7 @@ const BarGraph = ({ recruiterData }) => {
     }
     return (
         <>
-            <div style={{ width: '100%', maxWidth: '900px', height: 'auto' }}>
+            <div style={{ width: '100%', height: 'auto' }}>
                 <Bar data={chartData} options={options} />
             </div>
         </>

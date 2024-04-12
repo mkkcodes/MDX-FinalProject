@@ -19,6 +19,14 @@ const userSchema = new mongoose.Schema({
         default: 'https://mdx-final-project.s3.eu-west-2.amazonaws.com/profile/unnamed.png'
     },
     skills: [String],
+    rewardPoints: {
+        type: Number,
+        default: 0
+    },
+    tokenPoints: {
+        type: Number,
+        default: 0
+    },
     appliedJobs: [{
         jobID: mongoose.Schema.Types.ObjectId,
         jobTitle: String,
@@ -31,14 +39,6 @@ const userSchema = new mongoose.Schema({
         status: String,
         message: String,
     }],
-    rewardPoints: {
-        type: Number,
-        default: 0
-    },
-    tokenPoints: {
-        type: Number,
-        default: 0
-    },
     challenges: [
         {
             challengeID: mongoose.Schema.Types.ObjectId,
@@ -79,6 +79,7 @@ const userSchema = new mongoose.Schema({
         {
             title: String,
             message: String,
+            notiType: String,
             date: {
                 type: Date,
                 default: Date.now

@@ -4,6 +4,7 @@ import useFetch from "../../../hooks/useFetch";
 import parse from "html-react-parser";
 import styles from './appliedJobs.module.scss'
 import Navigation from "../../../components/Navigation/jobseeker";
+import CloseIcon from '@mui/icons-material/Close';
 
 const AppliedJobs = () => {
     const { user } = useAuth()
@@ -34,7 +35,7 @@ const AppliedJobs = () => {
                     </div>
                     {detail && (
                         <div className={`card ${styles.detail}`}>
-                            <div className={styles.close} onClick={() => setDetail(null)}>close</div>
+                            <div className={styles.close} onClick={() => setDetail(null)}><CloseIcon /></div>
                             <h2>{detail.jobTitle}</h2>
                             <p>{detail.recruiterName}</p>
                             <div>{parse(detail.description)}</div>

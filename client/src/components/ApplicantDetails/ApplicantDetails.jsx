@@ -2,21 +2,34 @@ import axios from "axios"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
 
-const ApplicantDetails = ({ jobID, applicantDetails, setApplicantDetails, applicantEdit, setApplicantEdit }) => {
+const ApplicantDetails = ({ jobID, applicantDetails, setJob, applicantEdit, setApplicantEdit }) => {
     const { register, handleSubmit, formState: { errors }, reset } = useForm()
 
     const updateStatus = async (data) => {
+        console.log(applicantDetails);
         await axios.put('http://localhost:5000/jobs/status/' + jobID, {
             applicantID: data.applicantID,
             status: data.status,
             message: data.message
         }).then((res) => {
-            setApplicantDetails(res.data)
-            setApplicantEdit(false)
+            setJob(prev => ({
+                ...prev,
+                applicants: prev.applicants.map(applicant => {
+                    if (applicant.applicantID === data.applicantID) {
+                        return {
+                            ...applicant,
+                            status: data.status,
+                            message: data.message
+                        };
+                    }
+                    return applicant;
+                })
+            }));
+            setApplicantEdit(false);
         }).catch((error) => {
-            console.log(error)
-        })
-    }
+            console.log(error);
+        });
+    };
 
     const handleEdit = () => {
         setApplicantEdit(true)
@@ -27,9 +40,9 @@ const ApplicantDetails = ({ jobID, applicantDetails, setApplicantDetails, applic
         })
     }
     return (
-        <>
+        <div className="mb-1">
             <h1>Applicant Details</h1>
-            <form onSubmit={handleSubmit(updateStatus)}>
+            <form onSubmit={handleSubmit(updateStatus)} className="flex-column gap-small">
                 <div>Name: {applicantDetails.name}</div>
                 <div>Email: {applicantDetails.email}</div>
                 <div>Phone: {applicantDetails.phone}</div>
@@ -49,17 +62,18 @@ const ApplicantDetails = ({ jobID, applicantDetails, setApplicantDetails, applic
                         <label htmlFor="message">Message</label>
                         <textarea id="message" defaultValue={applicantDetails.message} {...register("message", { required: true })}></textarea>
                         {errors.message && <p>{errors.message.message}</p>}
-                        <button type="submit">Update</button>
+                        <button type="submit" className="btn-submit mb-1 mt-2">Update</button>
                         <button onClick={() => setApplicantEdit(false)}>Cancel</button>
                     </>
                 ) : (
                     <>
                         <div>Status: {applicantDetails.status}</div>
                         <button onClick={handleEdit}>Edit</button>
+                        <button onClick={() => setApplicantEdit(false)}>Cancel</button>
                     </>
                 )}
             </form>
-        </>
+        </div>
     );
 }
 

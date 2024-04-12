@@ -9,6 +9,8 @@ import { useContext, useEffect, useState } from "react";
 import parse from 'html-react-parser'
 import { JobContext } from "../../context/jobContext";
 import ApplicantDetails from "../../components/ApplicantDetails/ApplicantDetails";
+import Navigation from "../../components/Navigation/recruiter"
+import styles from './recruiter.module.scss'
 
 const EmploymentDetails = () => {
     const [isEdit, setIsEdit] = useState(false)
@@ -17,7 +19,7 @@ const EmploymentDetails = () => {
 
     const location = useLocation()
     const [job, setJob] = useState()
-    const [applicantDetails, setApplicantDetails] = useState(null)
+    const [applicantDetails, setApplicantDetails] = useState()
 
     const jobID = location.state.job._id
     useEffect(() => {
@@ -66,21 +68,22 @@ const EmploymentDetails = () => {
 
     const handleClickApplicant = (applicant) => {
         setApplicantDetails(applicant)
-        setApplicantEdit(false)
+        setApplicantEdit(true)
     }
     return (
         <>
+            <Navigation />
             {job && (
-                <>
+                <div className="container">
                     <h1>Employment Details</h1>
                     {isEdit ?
                         <form onSubmit={handleSubmit(editJob)}>
-                            <div>
+                            <div className="form-group">
                                 <label htmlFor="title">Job Title</label>
                                 <input type="text" name="title" id="title" {...register("title")} />
                                 {errors.title && <p>{errors.title.message}</p>}
                             </div>
-                            <div>
+                            <div className="form-group">
                                 <label htmlFor="description">Job Description</label>
                                 <Controller
                                     name="description"
@@ -90,17 +93,17 @@ const EmploymentDetails = () => {
                                 />
                                 {errors.description && <p>{errors.description.message}</p>}
                             </div>
-                            <div>
+                            <div className="form-group">
                                 <label htmlFor="location">Location</label>
                                 <input type="text" name="location" id="location" defaultValue={job.location} {...register("location")} />
                                 {errors.location && <p>{errors.location.message}</p>}
                             </div>
-                            <div>
+                            <div className="form-group">
                                 <label htmlFor="salary">Salary</label>
                                 <input type="text" name="salary" id="salary" {...register("salary")} />
                                 {errors.salary && <p>{errors.salary.message}</p>}
                             </div>
-                            <div>
+                            <div className="form-group">
                                 <label htmlFor="tags">Tags</label>
                                 {fields.map((item, index) => (
                                     <div key={item.id}>
@@ -108,37 +111,45 @@ const EmploymentDetails = () => {
                                         <button type="button" onClick={() => remove(index)}>Remove</button>
                                     </div>
                                 ))}
-                                <button type="button" onClick={() => append("")}>Add Tag</button>
+                                <div>
+                                    <button type="button" onClick={() => append("")} className="mt-2">Add Tag</button>
+                                </div>
                                 {errors.tags && <p>At least one tag is required</p>}
                             </div>
-                            <div>
+                            <div className="flex gap-small">
                                 <label htmlFor="appliable">Appliable</label>
                                 <input type="checkbox" name="appliable" id="appliable" defaultChecked={job.appliable} {...register("appliable")} />
                             </div>
+                            <button type="submit" className="btn-submit mb-1 mt-2">Submit</button>
+
                             <button onClick={() => setIsEdit(false)}>Cancel</button>
-                            <button type="submit">Submit</button>
                         </form> :
-                        <div>
-                            <p>Job Title: {job.title}</p>
-                            <div>Job Description: {parse(job.description)}</div>
-                            <p>Location: {job.location}</p>
-                            <p>Salary: {job.salary}</p>
-                            <p>Tags: {job.tags.join(", ")}</p>
-                            <p>Appliable: {job.appliable ? "Yes" : "No"}</p>
-                            <button onClick={() => setIsEdit(true)}>Edit</button>
+                        <div className="flex gap-2 flex-wrap">
+                            <div className={styles.jobInfo}>
+                                <h2>{job.title}</h2>
+                                <h3>Job Description</h3>
+                                <div> {parse(job.description)}</div>
+                                <p>Location: {job.location}</p>
+                                <p>Salary: {job.salary}</p>
+                                <p>Tags: {job.tags.join(", ")}</p>
+                                <p>Appliable: {job.appliable ? "Yes" : "No"}</p>
+                                <button onClick={() => setIsEdit(true)} className="btn-submit mt-2">Edit</button>
+                            </div>
+                            <div className={styles.applicant}>
+                                {applicantDetails && applicantEdit && (
+                                    <ApplicantDetails
+                                        jobID={job._id}
+                                        applicantDetails={applicantDetails}
+                                        setJob={setJob}
+                                        applicantEdit={applicantEdit}
+                                        setApplicantEdit={setApplicantEdit} />
+                                )}
+                                <ApplicantList job={job} handleClickApplicant={handleClickApplicant} />
+                            </div>
                         </div>
                     }
-                    <ApplicantList job={job} handleClickApplicant={handleClickApplicant} />
 
-                    {applicantDetails && (
-                        <ApplicantDetails
-                            jobID={job._id}
-                            applicantDetails={applicantDetails}
-                            setApplicantDetails={setApplicantDetails}
-                            applicantEdit={applicantEdit}
-                            setApplicantEdit={setApplicantEdit} />
-                    )}
-                </>
+                </div>
             )}
         </>
     );

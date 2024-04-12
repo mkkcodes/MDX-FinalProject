@@ -56,12 +56,13 @@
     position: relative;
     flex: 2;
     padding: 2rem;
+    height: 100%;
 }
 
 .close {
     position: absolute;
-    top: 0;
-    right: 0;
+    top: 10px;
+    right: 10px;
     cursor: pointer;
 }
 

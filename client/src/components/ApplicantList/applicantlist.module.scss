@@ -1,0 +1,13 @@
+@import '../../styles/variables';
+
+.applicantList {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    width: 100%;
+    flex: 1;
+    margin-top: 1rem;
+    cursor: pointer;
+    border: 1px solid $light-clr;
+    padding: 1rem;
+}

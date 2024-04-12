@@ -8,10 +8,15 @@ import styles from './jobs.module.scss'
 import 'react-quill/dist/quill.snow.css';
 import { useContext } from "react";
 import { UserContext } from "../../context/userContext";
+import { Close as CloseIcon } from "@mui/icons-material"
+import { PopupContext } from "../../context/popupContext";
+import { findNewNotifications } from "../../utils/newNotiFinder";
 
 const JobDetails = ({ job, setJobDetails }) => {
     const { register, handleSubmit, formState: { errors } } = useForm()
     const { userData, setUserData } = useContext(UserContext)
+    const { setNotiData, setIsPopup } = useContext(PopupContext)
+
     let hasApplied = false;
     if (userData) {
         hasApplied = job.applicants.some(applicant => applicant.applicantID === userData._id);
@@ -35,8 +40,10 @@ const JobDetails = ({ job, setJobDetails }) => {
                 setJobDetails((prev) => {
                     return { ...prev, applicants: [...prev.applicants, data] }
                 })
+                const newNotifications = findNewNotifications(userData.notifications, res.data.updatedUser.notifications);
+                setNotiData(newNotifications.length > 0 && newNotifications)
                 setUserData(res.data.updatedUser)
-
+                setIsPopup(true)
             }).catch((error) => {
                 console.log(error)
             })
@@ -44,7 +51,7 @@ const JobDetails = ({ job, setJobDetails }) => {
     }
     return (
         <div className={`card ${styles.jobDetail}`}>
-            <div className={styles.close} onClick={() => setJobDetails(null)}>close</div>
+            <div className={styles.close} onClick={() => setJobDetails(null)}><CloseIcon /></div>
             <h1>{job.title}</h1>
             <div>{job.recruiter.name}</div>
             <h3 className="mt-2 mb-1">About the job</h3>
@@ -87,7 +94,7 @@ const JobDetails = ({ job, setJobDetails }) => {
                                     </div>
 
                                 ))}
-                                {userData.resumes ?
+                                {userData.resumes && userData.resumes.length > 0 ?
                                     <button type="submit" className="btn-submit">Apply</button>
                                     : <p>No resumes uploaded</p>}
 
