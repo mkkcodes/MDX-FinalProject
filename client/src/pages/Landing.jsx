@@ -1,28 +1,25 @@
 import { Link } from "react-router-dom";
+import styles from './landing.module.scss'
 
 const Landing = () => {
     return (
         <>
-            <h1>Landing Page</h1>
-            <h2>Choose your account type</h2>
-            <h3>Jobseeker</h3>
-            <ul>
-                <li>
-                    <Link to="/jobseeker/login">Jobseeker Login</Link>
-                </li>
-                <li>
-                    <Link to="/jobseeker/register">Jobseeker Register</Link>
-                </li>
-            </ul>
-            <h3>Recruiter</h3>
-            <ul>
-                <li>
-                    <Link to="/recruiter/login">Recruiter Login</Link>
-                </li>
-                <li>
-                    <Link to="/recruiter/register">Recruiter Register</Link>
-                </li>
-            </ul>
+            <div className={styles.landing}>
+                <h1>Quest Code</h1>
+                <p>Unlock your career potential with every challenge on Quest Code</p>
+                <h2>Choose your account type</h2>
+
+                <div className={styles.accountType}>
+                    <Link to="/jobseeker/login">Jobseeker</Link>
+                    <Link to="/recruiter/login">Recruiter</Link>
+                </div>
+
+            </div>
+            <div className={styles.landing}>
+                <h1>How it works</h1>
+                <p>Jobseekers complete challenges to earn points. Recruiters can view jobseeker profiles and offer interviews to those with the highest scores.</p>
+            </div>
+
         </>
     );
 }

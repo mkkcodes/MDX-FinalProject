@@ -1,6 +1,70 @@
 const mongoose = require('mongoose')
 const bcrypt = require('bcryptjs');
 
+//create appliedJobs schema
+const appliedJobsSchema = new mongoose.Schema({
+    jobID: mongoose.Schema.Types.ObjectId,
+    jobTitle: String,
+    description: String,
+    recruiterID: mongoose.Schema.Types.ObjectId,
+    recruiterName: String,
+    location: String,
+    tags: [String],
+    salary: String,
+    status: String,
+    message: String,
+})
+
+//create challenge schema
+const challengeSchema = new mongoose.Schema({
+    challengeID: mongoose.Schema.Types.ObjectId,
+    name: String,
+    description: String,
+    progressStatus: {
+        type: Number,
+        default: 0
+    },
+    processGoal: Number,
+    completionDate: {
+        type: Date,
+        default: 0
+    },
+    rewardBadgeID: mongoose.Schema.Types.ObjectId,
+})
+
+//create badge schema
+const badgeSchema = new mongoose.Schema({
+    badgeID: mongoose.Schema.Types.ObjectId,
+    name: String,
+    description: String,
+    icon: String,
+    dateEarned: Date,
+})
+
+//create resume schema
+const resumeSchema = new mongoose.Schema({
+    resumeFile: String,
+    resumeName: String,
+    dateUploaded: {
+        type: Date,
+        default: Date.now
+    },
+})
+
+//create notification schema
+const notificationSchema = new mongoose.Schema({
+    title: String,
+    message: String,
+    notiType: String,
+    date: {
+        type: Date,
+        default: Date.now
+    },
+    isNotOpened: {
+        type: Boolean,
+        default: true
+    }
+})
 
 //create user schema
 const userSchema = new mongoose.Schema({
@@ -23,73 +87,11 @@ const userSchema = new mongoose.Schema({
         type: Number,
         default: 0
     },
-    tokenPoints: {
-        type: Number,
-        default: 0
-    },
-    appliedJobs: [{
-        jobID: mongoose.Schema.Types.ObjectId,
-        jobTitle: String,
-        description: String,
-        recruiterID: mongoose.Schema.Types.ObjectId,
-        recruiterName: String,
-        location: String,
-        tags: [String],
-        salary: String,
-        status: String,
-        message: String,
-    }],
-    challenges: [
-        {
-            challengeID: mongoose.Schema.Types.ObjectId,
-            name: String,
-            description: String,
-            progressStatus: {
-                type: Number,
-                default: 0
-            },
-            processGoal: Number,
-            completionDate: {
-                type: Date,
-                default: 0
-            },
-            rewardBadgeID: mongoose.Schema.Types.ObjectId,
-        }
-    ],
-    badges: [
-        {
-            badgeID: mongoose.Schema.Types.ObjectId,
-            name: String,
-            description: String,
-            icon: String,
-            dateEarned: Date,
-        }
-    ],
-    resumes: [
-        {
-            resumeFile: String,
-            resumeName: String,
-            dateUploaded: {
-                type: Date,
-                default: Date.now
-            },
-        }
-    ],
-    notifications: [
-        {
-            title: String,
-            message: String,
-            notiType: String,
-            date: {
-                type: Date,
-                default: Date.now
-            },
-            isNotOpened: {
-                type: Boolean,
-                default: true
-            }
-        }
-    ]
+    appliedJobs: [appliedJobsSchema],
+    challenges: [challengeSchema],
+    badges: [badgeSchema],
+    resumes: [resumeSchema],
+    notifications: [notificationSchema],
 })
 
 

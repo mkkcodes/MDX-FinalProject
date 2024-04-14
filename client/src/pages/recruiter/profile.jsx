@@ -53,7 +53,7 @@ const RecruiterProfile = () => {
             {loading && <h1>Loading...</h1>}
             {error && <h1>Error</h1>}
             {recruiterData && (
-                <div>
+                <div className={styles.profile}>
                     {isEdit ? (
                         <div className={styles.forms}>
                             <form onSubmit={handleSubmit1(changeImage)}>

@@ -6,7 +6,7 @@ const JRegister = () => {
     const { register, handleSubmit, formState: { errors } } = useForm()
     const { registerJobSeeker } = useAuth()
     return (
-        <div className="container flex-column items-center gap-2 mt-5">
+        <div className={styles.authContainer}>
             <h1>Jobseeker Register</h1>
             <form className={styles.register} onSubmit={handleSubmit(registerJobSeeker)}>
                 <div className="form-group">

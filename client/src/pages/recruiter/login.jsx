@@ -1,13 +1,14 @@
 import { useState } from 'react'
 import { useAuth } from '../../hooks/useAuth'
 import styles from './recruiter.module.scss'
+import { Link } from 'react-router-dom'
 
 const RLogin = () => {
     const { loginRecruiter } = useAuth()
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     return (
-        <div className="container">
+        <div className={styles.authContainer}>
             <h1>Recruiter Login</h1>
             <form className={styles.login}>
                 <div className='form-group'>
@@ -19,6 +20,7 @@ const RLogin = () => {
                     <input type="password" id="password" name="password" autoComplete="on" onChange={(e) => setPassword(e.target.value)} value={password} />
                 </div>
                 <button className="btn-submit" type="submit" onClick={(e) => loginRecruiter(e, email, password)}>Login</button>
+                <p>Don't have an account? <Link to="/recruiter/register">Sign up</Link> here.</p>
             </form>
         </div>
     );

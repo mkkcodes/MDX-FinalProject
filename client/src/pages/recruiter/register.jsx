@@ -6,7 +6,7 @@ const RRegister = () => {
     const { register, handleSubmit, formState: { errors } } = useForm()
     const { registerRecruiter } = useAuth()
     return (
-        <div className="container">
+        <div className={styles.authContainer}>
             <h1>Recruiter Register</h1>
             <form className={styles.register} onSubmit={handleSubmit(registerRecruiter)}>
                 <div className='form-group'>

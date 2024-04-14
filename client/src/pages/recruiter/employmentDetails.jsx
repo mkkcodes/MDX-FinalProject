@@ -32,7 +32,8 @@ const EmploymentDetails = () => {
                         description: response.data.description,
                         location: response.data.location,
                         salary: response.data.salary,
-                        tags: response.data.tags
+                        tags: response.data.tags,
+                        rewardPoints: response.data.rewardPoints,
                     })
                 }).catch((error) => {
                     console.log(error)
@@ -116,6 +117,10 @@ const EmploymentDetails = () => {
                                 </div>
                                 {errors.tags && <p>At least one tag is required</p>}
                             </div>
+                            <div className="form-group">
+                                <label htmlFor="rewardPoints">Reward Points</label>
+                                <input type="number" name="rewardPoints" {...register("rewardPoints")} />
+                            </div>
                             <div className="flex gap-small">
                                 <label htmlFor="appliable">Appliable</label>
                                 <input type="checkbox" name="appliable" id="appliable" defaultChecked={job.appliable} {...register("appliable")} />
@@ -132,6 +137,7 @@ const EmploymentDetails = () => {
                                 <p>Location: {job.location}</p>
                                 <p>Salary: {job.salary}</p>
                                 <p>Tags: {job.tags.join(", ")}</p>
+                                <p>Reward Points: {job.rewardPoints}</p>
                                 <p>Appliable: {job.appliable ? "Yes" : "No"}</p>
                                 <button onClick={() => setIsEdit(true)} className="btn-submit mt-2">Edit</button>
                             </div>

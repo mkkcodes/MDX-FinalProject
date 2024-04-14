@@ -7,13 +7,20 @@ const ApplicantList = ({ job, handleClickApplicant }) => {
             {job.applicants && (
                 <>
                     <h2>Applicants</h2>
-                    {job.applicants.map((applicant, index) => (
-                        <div key={index} onClick={() => handleClickApplicant(applicant)} className={styles.applicantList}>
-                            <div>{applicant.name}</div>
-                            <div>{applicant.email}</div>
-                            <div>{applicant.status}</div>
-                        </div>
-                    ))}
+                    {job.applicants
+                        .sort((a, b) => b.rewardPoints - a.rewardPoints)
+                        .map((applicant, index) => (
+                            <div
+                                key={index}
+                                onClick={() => handleClickApplicant(applicant)}
+                                className={styles.applicantList}
+                            >
+                                <div>{applicant.name}</div>
+                                <div>{applicant.email}</div>
+                                <div>{applicant.status}</div>
+                                <div>{applicant.rewardPoints}</div>
+                            </div>
+                        ))}
                 </>
             )}
         </>

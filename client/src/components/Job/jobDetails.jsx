@@ -34,7 +34,8 @@ const JobDetails = ({ job, setJobDetails }) => {
             status: data.status,
             coverLetter: data.coverLetter,
             resumeFile: resumeData.resumeFile,
-            resumeName: resumeData.resumeName
+            resumeName: resumeData.resumeName,
+            rewardPoints: data.rewardPoints
         })
             .then((res) => {
                 setJobDetails((prev) => {
@@ -54,6 +55,7 @@ const JobDetails = ({ job, setJobDetails }) => {
             <div className={styles.close} onClick={() => setJobDetails(null)}><CloseIcon /></div>
             <h1>{job.title}</h1>
             <div>{job.recruiter.name}</div>
+            <div className="flex items-center gap-small"><h3>Reward Points: </h3> {job.rewardPoints}</div>
             <h3 className="mt-2 mb-1">About the job</h3>
             <div className="text-14">{parse(job.description)}</div>
             <div className="text-14 mt-2 mb-1">Location: {job.location}</div>
@@ -78,6 +80,7 @@ const JobDetails = ({ job, setJobDetails }) => {
                                 <input type="hidden" name="status" value="Applied" {...register("status")} />
                                 <input type="hidden" name="phone" value={userData.phone} {...register("phone")} />
                                 <input type="hidden" name="skills" value={userData.skills} {...register("tags")} />
+                                <input type="hidden" name="rewardPoints" value={userData.rewardPoints} {...register("rewardPoints")} />
                                 <div className="form-group">
                                     <label htmlFor="coverLetter">Coverletter</label>
                                     <textarea name="coverLetter" id="coverLetter" placeholder="Write here..." cols="30" rows="10" {...register("coverLetter")}></textarea>

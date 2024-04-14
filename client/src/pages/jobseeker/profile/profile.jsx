@@ -94,7 +94,7 @@ const Profile = () => {
             <Navigation />
 
             {userData && (
-                <div>
+                <div className={styles.profile}>
                     {isEdit ? (
                         <div className={`${styles.forms} ${styles.formGap}`}>
                             <form onSubmit={handleSubmit3(updateProfileImage)}>

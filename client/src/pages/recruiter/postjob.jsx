@@ -34,6 +34,7 @@ const PostJob = () => {
             recruiterID: data.recruiterId,
             location: data.location,
             tags: data.tags,
+            rewardPoints: data.rewardPoints,
             salary: data.salary
         },
             { withCredentials: true })
@@ -86,11 +87,15 @@ const PostJob = () => {
                         {errors.tags && <p>At least one tag is required</p>}
                     </div>
                     <div className="form-group">
+                        <label htmlFor="rewardPoints">Reward Points</label>
+                        <input type="text" name="rewardPoints" {...register("rewardPoints")} />
+                    </div>
+                    <div className="form-group">
                         <label htmlFor="salary">Salary</label>
                         <input type="text" name="salary" {...register("salary", { required: true })} />
                         {errors.salary?.type === 'required' && <p>Salary is required</p>}
                     </div>
-                    <button type="submit">Submit</button>
+                    <button type="submit" className="btn-submit">Submit</button>
                 </form>
             </div>
         </>

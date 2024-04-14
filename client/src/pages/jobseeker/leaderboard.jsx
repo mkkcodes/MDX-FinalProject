@@ -14,7 +14,7 @@ const Leaderboard = () => {
     return (
         <>
             <Navigation />
-            <div className="container">
+            <div className={`${styles.leaderboard} container`}>
                 <h1>Leaderboard</h1>
                 {loading && <p>Loading...</p>}
                 {error && <p>Error</p>}
