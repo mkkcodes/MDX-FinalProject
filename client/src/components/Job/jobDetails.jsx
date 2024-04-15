@@ -1,4 +1,4 @@
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import parse from 'html-react-parser'
 import { useAuth } from "../../hooks/useAuth";
 import useFetch from "../../hooks/useFetch";
@@ -50,11 +50,16 @@ const JobDetails = ({ job, setJobDetails }) => {
             })
 
     }
+
+    const navigate = useNavigate()
+    const handleProfile = () => {
+        navigate('/jobseeker/recruiter/' + job.recruiter._id, { state: { recruiter: job.recruiter } })
+    }
     return (
         <div className={`card ${styles.jobDetail}`}>
             <div className={styles.close} onClick={() => setJobDetails(null)}><CloseIcon /></div>
             <h1>{job.title}</h1>
-            <div>{job.recruiter.name}</div>
+            <div className="pointer" onClick={handleProfile}>{job.recruiter.name}</div>
             <div className="flex items-center gap-small"><h3>Reward Points: </h3> {job.rewardPoints}</div>
             <h3 className="mt-2 mb-1">About the job</h3>
             <div className="text-14">{parse(job.description)}</div>

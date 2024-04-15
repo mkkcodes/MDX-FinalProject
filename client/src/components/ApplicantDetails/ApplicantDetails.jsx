@@ -1,6 +1,7 @@
 import axios from "axios"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
+import { useNavigate } from "react-router-dom"
 
 const ApplicantDetails = ({ jobID, applicantDetails, setJob, applicantEdit, setApplicantEdit }) => {
     const { register, handleSubmit, formState: { errors }, reset } = useForm()
@@ -39,9 +40,16 @@ const ApplicantDetails = ({ jobID, applicantDetails, setJob, applicantEdit, setA
             message: applicantDetails.message
         })
     }
+    const navigate = useNavigate()
+    const handleProfile = () => {
+        navigate('/recruiter/jobseeker/' + applicantDetails.applicantID, { state: { jobseeker: applicantDetails } })
+    }
     return (
         <div className="mb-1">
-            <h1>Applicant Details</h1>
+            <div className="flex justify-between items-center mb-1">
+                <h1>Applicant Details</h1>
+                <div onClick={handleProfile}>View Profile</div>
+            </div>
             <form onSubmit={handleSubmit(updateStatus)} className="flex-column gap-small">
                 <div>Name: {applicantDetails.name}</div>
                 <div>Email: {applicantDetails.email}</div>

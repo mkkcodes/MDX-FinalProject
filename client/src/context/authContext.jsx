@@ -29,8 +29,12 @@ export const AuthContextProvider = ({ children }) => {
                 setIsAuthenticated(true)
             }
         }).catch((error) => {
-            setIsAuthenticated(false)
-            console.log(error)
+            if (error.response.status === 401) {
+                setIsAuthenticated(false)
+            } else {
+                console.log(error)
+                setIsAuthenticated(false)
+            }
         })
     }
 
@@ -43,8 +47,12 @@ export const AuthContextProvider = ({ children }) => {
                 setIsAuthenticated(true)
             }
         }).catch((error) => {
-            setIsAuthenticated(false)
-            console.log(error)
+            if (error.response.status === 401) {
+                setIsAuthenticated(false)
+            } else {
+                console.log(error)
+                setIsAuthenticated(false)
+            }
         })
     }
 

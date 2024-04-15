@@ -17,6 +17,7 @@ import RecruiterProfile from './pages/recruiter/profile.jsx'
 import Leaderboard from './pages/jobseeker/leaderboard.jsx'
 import Notifications from './pages/jobseeker/notifications.jsx'
 import './styles/app.scss'
+import ViewProfile from './pages/viewprofile.jsx'
 
 const App = () => {
 
@@ -32,6 +33,7 @@ const App = () => {
                     <Route path="applied-jobs" element={<AppliedJobs />} />
                     <Route path="leaderboard" element={<Leaderboard />} />
                     <Route path="notifications" element={<Notifications />} />
+                    <Route path="recruiter/:id" element={<ViewProfile />} />
                 </Route>
                 <Route path="/recruiter/login" element={<RLogin />} />
                 <Route path="/recruiter/register" element={<RRegister />} />
@@ -41,6 +43,7 @@ const App = () => {
                     <Route path="post-jobs" element={<PostJob />} />
                     <Route path="my-jobs" element={<MyJobs />} />
                     <Route path="jobs/:id" element={<EmploymentDetails />} />
+                    <Route path="jobseeker/:id" element={<ViewProfile />} />
                 </Route>
             </Routes>
         </>

@@ -41,7 +41,6 @@ const Navigation = () => {
 
 
     useEffect(() => {
-        console.log(notiData)
         if (notiData) {
             notiData.map(noti => {
                 if (noti.notiType === 'challenge success') {
