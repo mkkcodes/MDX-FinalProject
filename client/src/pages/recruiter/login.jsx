@@ -1,12 +1,13 @@
-import { useState } from 'react'
+import React, { useState } from 'react'
 import { useAuth } from '../../hooks/useAuth'
 import styles from './recruiter.module.scss'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 
 const RLogin = () => {
     const { loginRecruiter } = useAuth()
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
+    const navigate = useNavigate()
     return (
         <div className={styles.authContainer}>
             <h1>Recruiter Login</h1>
@@ -20,6 +21,7 @@ const RLogin = () => {
                     <input type="password" id="password" name="password" autoComplete="on" onChange={(e) => setPassword(e.target.value)} value={password} />
                 </div>
                 <button className="btn-submit" type="submit" onClick={(e) => loginRecruiter(e, email, password)}>Login</button>
+                <button className='mt-2' onClick={() => navigate('/')}>Back</button>
                 <p>Don't have an account? <Link to="/recruiter/register">Sign up</Link> here.</p>
             </form>
         </div>

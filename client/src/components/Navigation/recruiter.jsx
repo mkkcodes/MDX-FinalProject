@@ -1,3 +1,4 @@
+import React from 'react'
 import { Link, useMatch } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth'
 import styles from './nav.module.scss'

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 
 const useFetch = (url) => {
@@ -9,7 +9,7 @@ const useFetch = (url) => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get(url);
+                const response = await axios.get(url, { withCredentials: true });
                 setData(response.data);
                 setLoading(false);
             } catch (error) {

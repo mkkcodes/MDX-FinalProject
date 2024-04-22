@@ -39,6 +39,7 @@ const Jobs = () => {
             {error && <p>Error: {error.message}</p>}
             {jobs && (
                 <div className="container">
+                    <h1 className="mb-1">Jobs</h1>
                     <div className="flex justify-center">
                         <input
                             type="text"

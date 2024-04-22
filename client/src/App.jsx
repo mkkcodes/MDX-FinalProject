@@ -1,3 +1,4 @@
+import React from 'react'
 import { Routes, Route } from 'react-router-dom'
 import JHome from './pages/jobseeker/home.jsx'
 import RHome from './pages/recruiter/home.jsx'
@@ -15,7 +16,6 @@ import AppliedJobs from './pages/jobseeker/appliedJobs/appliedJobs.jsx'
 import EmploymentDetails from './pages/recruiter/employmentDetails.jsx'
 import RecruiterProfile from './pages/recruiter/profile.jsx'
 import Leaderboard from './pages/jobseeker/leaderboard.jsx'
-import Notifications from './pages/jobseeker/notifications.jsx'
 import './styles/app.scss'
 import ViewProfile from './pages/viewprofile.jsx'
 
@@ -32,7 +32,6 @@ const App = () => {
                     <Route path="profile" element={<Profile />} />
                     <Route path="applied-jobs" element={<AppliedJobs />} />
                     <Route path="leaderboard" element={<Leaderboard />} />
-                    <Route path="notifications" element={<Notifications />} />
                     <Route path="recruiter/:id" element={<ViewProfile />} />
                 </Route>
                 <Route path="/recruiter/login" element={<RLogin />} />

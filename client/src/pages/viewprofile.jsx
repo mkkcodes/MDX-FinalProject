@@ -12,6 +12,7 @@ const ViewProfile = () => {
             <>
                 <JobSeekerNavigation />
                 <div className="container">
+                    <h1>Recruiter Profile</h1>
                     <div className={styles.profile}>
                         <img src={recruiter.image} alt="profile" className={styles.image} />
                         <div className="flex justify-center mt-2">
@@ -33,6 +34,7 @@ const ViewProfile = () => {
             <>
                 <RecruiterNavigation />
                 <div className="container">
+                    <h1>Jobseeker Profile</h1>
                     <div className={styles.profile}>
                         <div className="flex justify-center mt-2">
                             <h1>{jobseeker.name}</h1>

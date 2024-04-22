@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import React, { useEffect, useState } from "react"
 import useFetch from "../../hooks/useFetch"
 import Navigation from "../../components/Navigation/jobseeker"
 import styles from './jobseeker.module.scss'
@@ -14,8 +14,9 @@ const Leaderboard = () => {
     return (
         <>
             <Navigation />
+            <h1>Leaderboard</h1>
             <div className={`${styles.leaderboard} container`}>
-                <h1>Leaderboard</h1>
+
                 {loading && <p>Loading...</p>}
                 {error && <p>Error</p>}
                 {leaderboardData && (

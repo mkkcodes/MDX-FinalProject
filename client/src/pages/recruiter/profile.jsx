@@ -54,6 +54,7 @@ const RecruiterProfile = () => {
             {error && <h1>Error</h1>}
             {recruiterData && (
                 <div className={styles.profile}>
+                    <h1>Profile</h1>
                     {isEdit ? (
                         <div className={styles.forms}>
                             <form onSubmit={handleSubmit1(changeImage)}>

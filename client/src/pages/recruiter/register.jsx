@@ -1,10 +1,14 @@
+import React from 'react'
 import { useForm } from 'react-hook-form'
 import { useAuth } from '../../hooks/useAuth';
 import styles from './recruiter.module.scss'
+import { useNavigate } from 'react-router-dom';
 
 const RRegister = () => {
     const { register, handleSubmit, formState: { errors } } = useForm()
     const { registerRecruiter } = useAuth()
+    const navigate = useNavigate()
+
     return (
         <div className={styles.authContainer}>
             <h1>Recruiter Register</h1>
@@ -26,6 +30,8 @@ const RRegister = () => {
                     {errors.password?.type === 'required' && <p>Password is required</p>}
                 </div>
                 <button className="btn-submit" type="submit">Register</button>
+                <button className='mt-2' onClick={() => navigate('/recruiter/login')}>Back</button>
+
             </form>
         </div>
     );

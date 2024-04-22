@@ -10,6 +10,7 @@ const jobRouter = require('./Routes/jobRouter')
 const session = require('express-session')
 const passport = require('./Middleware/passportConfig')
 const cors = require('cors')
+const { isAuthenticated } = require('./Middleware/authMiddleware')
 
 //connect to mongodb atlas
 mongoose.connect(process.env.MONGODB_URI)
@@ -35,7 +36,7 @@ app.use(session({
 app.use(passport.initialize())
 app.use(passport.session())
 //routes
-app.use('/users', userRouter)
+app.use('/users', isAuthenticated, userRouter)
 app.use('/', authRouter)
 app.use('/recruiters', recruiterRouter)
 app.use('/jobs', jobRouter)

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Navigation from "../../components/Navigation/recruiter";
 import { useAuth } from "../../hooks/useAuth";
 import useFetch from "../../hooks/useFetch";
@@ -19,11 +19,11 @@ const RHome = () => {
     return (
         <>
             <Navigation />
+            <h1>Dashboard</h1>
             {loading && <p>Loading...</p>}
             {error && <p>Error</p>}
             {recruiterData && (
                 <div className="container">
-                    <h1>Dashboard</h1>
                     <div className="flex justify-center flex-wrap gap-2">
                         <div className={styles.dashboardItems}>
                             {recruiterData.jobs.map((job) => (
