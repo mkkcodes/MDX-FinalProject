@@ -1,0 +1,1456 @@
+{
+	"info": {
+		"_postman_id": "d5ab1237-2d71-4d14-a90c-19cc5006ac54",
+		"name": "MDX Final",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "6683632"
+	},
+	"item": [
+		{
+			"name": "User Login",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Successful POST request\", function () {",
+							"    pm.response.to.have.status(200);",
+							"    var json = pm.response.json();",
+							"    pm.expect(json.user).to.be.a('string');",
+							"    pm.expect(json.type).to.be.a('string');",
+							"});",
+							"",
+							"pm.test(\"Response Content-Type is application/json\", function () {",
+							"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+							"});",
+							"",
+							"pm.test(\"User field is not empty\", function () {",
+							"  const responseData = pm.response.json();",
+							"",
+							"  pm.expect(responseData.user).to.exist.and.to.not.be.empty;",
+							"});",
+							"",
+							"",
+							"",
+							"",
+							"",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"email\": \"mkk@mkk.com\",\r\n    \"password\": \"mkkmkkmkk\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "127.0.0.1:5000/user/login",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"user",
+						"login"
+					]
+				},
+				"description": "\n### User Login\n\nThis endpoint is used to authenticate a user and obtain access to the system.\n\n**Request Body**\n- email (text, required): The email address of the user.\n- password (text, required): The password for the user account.\n\n**Response**\n- Status: 200\n- Content-Type: text/xml\n- The response body is not available.\n\n"
+			},
+			"response": []
+		},
+		{
+			"name": "User Register",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Response status code is 200\", function () {\r",
+							"  pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// Test the response body structure and values\r",
+							"pm.test(\"Response body structure is valid\", function () {\r",
+							"    var responseJSON = pm.response.json();\r",
+							"    pm.expect(responseJSON).has.property('type');\r",
+							"    pm.expect(responseJSON).has.property('user');\r",
+							"    pm.expect(responseJSON).has.property('message');\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"name\": \"Min\",\r\n    \"email\": \"mkhantkyaw21@email.com\",\r\n    \"password\": \"password\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "127.0.0.1:5000/user/register",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"user",
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get all users",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Response status code is 200\", function () {\r",
+							"    pm.expect(pm.response.code).to.equal(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response Content-Type is application/json\", function () {\r",
+							"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Email is in a valid format\", function () {\r",
+							"    const responseData = pm.response.json();\r",
+							"    pm.expect(responseData).to.be.an('array');\r",
+							"    responseData.forEach(function(user) {\r",
+							"        pm.expect(user.email).to.be.a('string').and.to.match(/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/, \"Email should be in a valid format\");\r",
+							"    });\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Challenges array is present and contains expected number of elements\", function () {\r",
+							"    const responseData = pm.response.json();\r",
+							"    pm.expect(responseData).to.be.an('array');\r",
+							"    responseData.forEach(function(user){\r",
+							"        pm.expect(user.challenges).to.exist;\r",
+							"        pm.expect(user.challenges).to.be.an('array');\r",
+							"        pm.expect(user.challenges).to.have.lengthOf(3);\r",
+							"    });\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Each user object has required properties\", function () {\r",
+							"    const responseData = pm.response.json();\r",
+							"    responseData.forEach(function(user) {\r",
+							"        pm.expect(user).to.have.property('_id');\r",
+							"        pm.expect(user).to.have.property('name');\r",
+							"        pm.expect(user).to.have.property('email');\r",
+							"        pm.expect(user).to.have.property('password');\r",
+							"        pm.expect(user).to.have.property('image');\r",
+							"        pm.expect(user).to.have.property('rewardPoints');\r",
+							"        pm.expect(user).to.have.property('challenges');;\r",
+							"        pm.expect(user).to.have.property('__v');\r",
+							"    });\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "jwt",
+					"jwt": [
+						{
+							"key": "secret",
+							"value": "mkkmkkmkk",
+							"type": "string"
+						},
+						{
+							"key": "algorithm",
+							"value": "HS256",
+							"type": "string"
+						},
+						{
+							"key": "isSecretBase64Encoded",
+							"value": false,
+							"type": "boolean"
+						},
+						{
+							"key": "payload",
+							"value": "{}",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						},
+						{
+							"key": "headerPrefix",
+							"value": "Bearer",
+							"type": "string"
+						},
+						{
+							"key": "queryParamKey",
+							"value": "token",
+							"type": "string"
+						},
+						{
+							"key": "header",
+							"value": "{}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Cookie",
+						"value": "{{userToken}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "127.0.0.1:5000/users",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"users"
+					]
+				},
+				"description": "This endpoint makes an HTTP GET request to retrieve information about users. The response will be in JSON format and will include details such as user ID, name, email, password, image, skills, reward points, token points, challenges, badges, resumes, notifications, and applied jobs. Each user's information will be represented as an object within the JSON array."
+			},
+			"response": []
+		},
+		{
+			"name": "Get User by Id",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Response status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response Content-Type is application/json\", function () {\r",
+							"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Email is in a valid format\", function () {\r",
+							"    const responseData = pm.response.json();\r",
+							"    pm.expect(responseData.email).to.be.a('string').and.to.match(/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/, \"Email should be in a valid format\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Challenges array is present and contains expected number of elements\", function () {\r",
+							"    const responseData = pm.response.json();\r",
+							"    pm.expect(responseData.challenges).to.exist;\r",
+							"    pm.expect(responseData.challenges).to.be.an('array');\r",
+							"    pm.expect(responseData.challenges).to.have.lengthOf(3);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Each user object has required properties\", function () {\r",
+							"    const responseData = pm.response.json();\r",
+							"    pm.expect(responseData).to.have.property('_id');\r",
+							"    pm.expect(responseData).to.have.property('name');\r",
+							"    pm.expect(responseData).to.have.property('email');\r",
+							"    pm.expect(responseData).to.have.property('image');\r",
+							"    pm.expect(responseData).to.have.property('rewardPoints');\r",
+							"    pm.expect(responseData).to.have.property('challenges');\r",
+							"    pm.expect(responseData).to.have.property('__v');\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "jwt",
+					"jwt": [
+						{
+							"key": "secret",
+							"value": "mkkmkkmkk",
+							"type": "string"
+						},
+						{
+							"key": "algorithm",
+							"value": "HS256",
+							"type": "string"
+						},
+						{
+							"key": "isSecretBase64Encoded",
+							"value": false,
+							"type": "boolean"
+						},
+						{
+							"key": "payload",
+							"value": "{}",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						},
+						{
+							"key": "headerPrefix",
+							"value": "Bearer",
+							"type": "string"
+						},
+						{
+							"key": "queryParamKey",
+							"value": "token",
+							"type": "string"
+						},
+						{
+							"key": "header",
+							"value": "{}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Cookie",
+						"value": "{{userToken}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "127.0.0.1:5000/users/6626b43eaad30c87f1f6be11",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"users",
+						"6626b43eaad30c87f1f6be11"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Leaderboard",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Response status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response has the required fields\", function () {\r",
+							"    const responseData = pm.response.json();\r",
+							"    \r",
+							"    pm.expect(responseData).to.be.an('array');\r",
+							"    \r",
+							"    responseData.forEach(user => {\r",
+							"        pm.expect(user).to.have.property('_id');\r",
+							"        pm.expect(user).to.have.property('name');\r",
+							"        pm.expect(user).to.have.property('rewardPoints');\r",
+							"        pm.expect(user).to.have.property('badgeCount');\r",
+							"        pm.expect(user).to.have.property('completedChallenges');\r",
+							"        pm.expect(user).to.have.property('badges');\r",
+							"    });\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Name is a non-empty string\", function () {\r",
+							"    const responseData = pm.response.json();\r",
+							"    \r",
+							"    pm.expect(responseData).to.be.an('array');\r",
+							"    responseData.forEach(function(user) {\r",
+							"        pm.expect(user.name).to.be.a('string').and.to.have.lengthOf.at.least(1, \"Name should not be empty\");\r",
+							"    });\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Cookie",
+						"value": "{{userToken}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "127.0.0.1:5000/users/leaderboard",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"users",
+						"leaderboard"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Upload Resume",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Response status code is 200\", function () {\r",
+							"  pm.expect(pm.response.code).to.equal(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Email is in a valid format\", function () {\r",
+							"    const responseData = pm.response.json();\r",
+							"    \r",
+							"    pm.expect(responseData.email).to.be.a('string');\r",
+							"    pm.expect(responseData.email).to.match(/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/);\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"AppliedJobs array is present and contains the expected number of elements\", function () {\r",
+							"    const responseData = pm.response.json();\r",
+							"\r",
+							"    pm.expect(responseData).to.be.an('object');\r",
+							"    pm.expect(responseData.appliedJobs).to.exist.and.to.be.an('array');\r",
+							"    pm.expect(responseData.appliedJobs).to.have.lengthOf(1);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Resumes array is present and contains at least one resume\", function () {\r",
+							"    const responseData = pm.response.json();\r",
+							"\r",
+							"    pm.expect(responseData).to.have.property('resumes').that.is.an('array').and.not.empty;\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Cookie",
+						"value": "{{userToken}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "resume",
+							"type": "file",
+							"src": "/C:/Users/mkhan/Downloads/CV_MKK.pdf"
+						}
+					]
+				},
+				"url": {
+					"raw": "127.0.0.1:5000/users/6619552661524547b571c81e/resume",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"users",
+						"6619552661524547b571c81e",
+						"resume"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Resume",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Response status code is 200\", function () {\r",
+							"    pm.expect(pm.response.code).to.equal(200);\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"Content type is application/json\", function () {\r",
+							"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\r",
+							"});\r",
+							"\r",
+							"\r",
+							"\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Cookie",
+						"value": "{{userToken}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "127.0.0.1:5000/users/6619552661524547b571c81e/resume/661959daf53250c55dde5d45",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"users",
+						"6619552661524547b571c81e",
+						"resume",
+						"661959daf53250c55dde5d45"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "User Edit Image",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"\r",
+							"pm.test(\"Response status code is 200\", function () {\r",
+							"  pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"Content-Type is application/json\", function () {\r",
+							"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"Image field in the response has changed\", function () {\r",
+							"    pm.expect(pm.response.json().image).to.not.equal(\"old_image_url\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Cookie",
+						"value": "{{userToken}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "image",
+							"type": "file",
+							"src": "/C:/Users/mkhan/OneDrive/Pictures/saitama.png"
+						}
+					]
+				},
+				"url": {
+					"raw": "127.0.0.1:5000/users/image/6626b43eaad30c87f1f6be11",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"users",
+						"image",
+						"6626b43eaad30c87f1f6be11"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "User Edit Info",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Response status code is 200\", function () {\r",
+							"  pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"Content-Type is application/json\", function () {\r",
+							"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Cookie",
+						"value": "{{userToken}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"phone\": 111111\r\n}"
+				},
+				"url": {
+					"raw": "127.0.0.1:5000/users/6619552661524547b571c81e",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"users",
+						"6619552661524547b571c81e"
+					]
+				},
+				"description": "\n### Update User Details\n\nThis endpoint allows the client to update user details by making an HTTP PUT request to the specified URL.\n\n#### Request Body\n- The request should include a JSON payload with the following parameter:\n  - `phone` (number): The new phone number for the user.\n\nExample:\n```json\n{\n    \"phone\": 1234567890\n}\n```\n\n#### Response\n- Status: 200\n- Content-Type: application/json\n\nThe response will contain the updated user details with the specified phone number and other fields.\n\n```json\n{\n    \"_id\": \"\",\n    \"name\": \"\",\n    \"email\": \"\",\n    \"password\": \"\",\n    \"image\": \"\",\n    \"skills\": [],\n    \"rewardPoints\": 0,\n    \"tokenPoints\": 0,\n    \"challenges\": [\n        {\n            \"name\": \"\",\n            \"description\": \"\",\n            \"progressStatus\": 0,\n            \"processGoal\": 0,\n            \"completionDate\": \"\",\n            \"rewardBadgeID\": \"\",\n            \"_id\": \"\"\n        }\n    ],\n    \"badges\": [\n        {\n            \"badgeID\": \"\",\n            \"name\": \"\",\n            \"description\": \"\",\n            \"icon\": \"\",\n            \"dateEarned\": \"\",\n            \"_id\": \"\"\n        }\n    ],\n    \"resumes\": [\n        {\n            \"resumeFile\": \"\",\n            \"resumeName\": \"\",\n            \"_id\": \"\",\n            \"dateUploaded\": \"\"\n        }\n    ],\n    \"notifications\": [\n        {\n            \"title\": \"\",\n            \"message\": \"\",\n            \"notiType\": \"\",\n            \"date\": \"\",\n            \"isNotOpened\": true,\n            \"_id\": \"\"\n        }\n    ],\n    \"__v\": 0,\n    \"appliedJobs\": [\n        {\n            \"jobID\": \"\",\n            \"jobTitle\": \"\",\n            \"description\": \"\",\n            \"recruiterID\": \"\",\n            \"recruiterName\": \"\",\n            \"location\": \"\",\n            \"tags\": [\"\"],\n            \"salary\": \"\",\n            \"status\": \"\",\n            \"_id\": \"\"\n        }\n    ]\n}\n```\n"
+			},
+			"response": []
+		},
+		{
+			"name": "Recruiter Login",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('Successful POST request', function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"    var json = pm.response.json();\r",
+							"    pm.expect(json.user).to.be.a('string');\r",
+							"    pm.expect(json.type).to.be.a('string');\r",
+							"})\r",
+							"\r",
+							"pm.test('Response Content-Type is application/json', function () {\r",
+							"    pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');\r",
+							"})\r",
+							"\r",
+							"pm.test(\"Response body structure is valid\", function () {\r",
+							"    var responseJSON = pm.response.json();\r",
+							"    pm.expect(responseJSON).has.property('type');\r",
+							"    pm.expect(responseJSON).has.property('user');\r",
+							"});\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"email\": \"mkk@admin.com\",\r\n    \"password\": \"mkkmkkmkk\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "127.0.0.1:5000/recruiter/login",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"recruiter",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Recruiter Register",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Response status code is 200\", function () {\r",
+							"  pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// Test the response body structure and values\r",
+							"pm.test(\"Response body structure is valid\", function () {\r",
+							"    var responseJSON = pm.response.json();\r",
+							"    pm.expect(responseJSON).has.property('type');\r",
+							"    pm.expect(responseJSON).has.property('user');\r",
+							"    pm.expect(responseJSON).has.property('message');\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"name\": \"Min\",\r\n    \"email\": \"adminaiss@email.com\",\r\n    \"password\": \"password\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "127.0.0.1:5000/recruiter/register",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"recruiter",
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get all recruiters",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response is an array of objects\", function () {\r",
+							"    pm.expect(pm.response.json()).to.be.an('array').that.is.not.empty;\r",
+							"    pm.response.json().forEach(function(recruiter) {\r",
+							"        pm.expect(recruiter).to.be.an('object');\r",
+							"    });\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Each recruiter object has the required properties\", function () {\r",
+							"    pm.response.json().forEach(function(recruiter) {\r",
+							"        pm.expect(recruiter).to.have.property('_id');\r",
+							"        pm.expect(recruiter).to.have.property('name');\r",
+							"        pm.expect(recruiter).to.have.property('email');\r",
+							"        pm.expect(recruiter).to.have.property('password');\r",
+							"        pm.expect(recruiter).to.have.property('image');\r",
+							"        pm.expect(recruiter).to.have.property('__v');\r",
+							"    });\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Cookie",
+						"value": "{{recruiterToken}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "127.0.0.1:5000/recruiters",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"recruiters"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get recruiter by Id",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Each recruiter object has the required properties\", function () {\r",
+							"    pm.expect(pm.response.json()).to.be.an('object').that.has.all.keys('_id', 'name', 'email', 'password', 'image', '__v', 'description', 'location', 'phone');\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Cookie",
+						"value": "{{recruiterToken}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "127.0.0.1:5000/recruiters/66099eefe8f11a4de63f2ef7",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"recruiters",
+						"66099eefe8f11a4de63f2ef7"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get recruiter statistics",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response Content-Type is application/json\", function () {\r",
+							"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Jobs array is present and not empty\", function () {\r",
+							"    const responseData = pm.response.json();\r",
+							"    \r",
+							"    pm.expect(responseData).to.be.an('object');\r",
+							"    pm.expect(responseData.jobs).to.exist.and.to.be.an('array').and.to.have.lengthOf.at.least(1, \"Jobs array should not be empty\");\r",
+							"});\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Cookie",
+						"value": "{{recruiterToken}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "127.0.0.1:5000/recruiters/statistics/66099eefe8f11a4de63f2ef7",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"recruiters",
+						"statistics",
+						"66099eefe8f11a4de63f2ef7"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Edit Recruiter Info",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Each recruiter object has the required properties\", function () {\r",
+							"    pm.expect(pm.response.json()).to.be.an('object').that.has.all.keys('_id', 'name', 'email', 'password', 'image', '__v', 'description', 'location', 'phone');\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Cookie",
+						"value": "{{recruiterToken}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"location\": \"London\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "127.0.0.1:5000/recruiters/66099eefe8f11a4de63f2ef7",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"recruiters",
+						"66099eefe8f11a4de63f2ef7"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Edit Recruiter Image",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Each recruiter object has the required properties\", function () {\r",
+							"    pm.expect(pm.response.json()).to.be.an('object').that.has.all.keys('_id', 'name', 'email', 'password', 'image', '__v', 'description', 'location', 'phone');\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Valid Content-Type header is present\", function() {\r",
+							"    pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Cookie",
+						"value": "{{recruiterToken}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "image",
+							"type": "file",
+							"src": "/C:/Users/mkhan/OneDrive/Pictures/saitama.png"
+						}
+					]
+				},
+				"url": {
+					"raw": "127.0.0.1:5000/recruiters/image/66099eefe8f11a4de63f2ef7",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"recruiters",
+						"image",
+						"66099eefe8f11a4de63f2ef7"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get all jobs",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Response status code is 200\", function () {\r",
+							"    pm.expect(pm.response.code).to.equal(200);\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"Content-Type header is application/json\", function () {\r",
+							"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Recruiter object has the correct structure\", function () {\r",
+							"    const responseData = pm.response.json();\r",
+							"\r",
+							"    pm.expect(responseData).to.be.an('array');\r",
+							"    responseData.forEach(function(job) {\r",
+							"        pm.expect(job.recruiter).to.be.an('object');\r",
+							"        pm.expect(job.recruiter).to.have.property('recruiterID');\r",
+							"        pm.expect(job.recruiter).to.have.property('name');\r",
+							"        pm.expect(job.recruiter).to.have.property('image');\r",
+							"        pm.expect(job.recruiter).to.have.property('_id');\r",
+							"    });\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": []
+				},
+				"url": {
+					"raw": "127.0.0.1:5000/jobs",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"jobs"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get job by id",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// Test to check that the response contains specific fields\r",
+							"pm.test(\"Response includes specific fields\", function () {\r",
+							"    var responseJSON = pm.response.json();\r",
+							"    pm.expect(responseJSON).to.have.property('_id');\r",
+							"    pm.expect(responseJSON).to.have.property('title');\r",
+							"    pm.expect(responseJSON).to.have.property('description');\r",
+							"    pm.expect(responseJSON).to.have.property('recruiter');\r",
+							"    pm.expect(responseJSON).to.have.property('location');\r",
+							"    pm.expect(responseJSON).to.have.property('tags');\r",
+							"    pm.expect(responseJSON).to.have.property('salary');\r",
+							"    pm.expect(responseJSON).to.have.property('rewardPoints');\r",
+							"    pm.expect(responseJSON).to.have.property('appliable');\r",
+							"    pm.expect(responseJSON).to.have.property('applicants');\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Cookie",
+						"value": "{{recruiterToken}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "127.0.0.1:5000/jobs/66099f6ae8f11a4de63f2efe",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"jobs",
+						"66099f6ae8f11a4de63f2efe"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get job by recruiter",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// Test to check that the response contains specific fields\r",
+							"// Test to check that the response contains specific fields\r",
+							"pm.test(\"Response body structure is valid\", function () {\r",
+							"    var responseJSON = pm.response.json();\r",
+							"    responseJSON.forEach(function(job) {\r",
+							"        pm.expect(job).to.have.property('_id');\r",
+							"        pm.expect(job).to.have.property('title');\r",
+							"        pm.expect(job).to.have.property('description');\r",
+							"        pm.expect(job).to.have.property('recruiter');\r",
+							"        pm.expect(job).to.have.property('location');\r",
+							"        pm.expect(job).to.have.property('tags').that.is.an('array');\r",
+							"        pm.expect(job).to.have.property('salary');\r",
+							"        pm.expect(job).to.have.property('rewardPoints');\r",
+							"        pm.expect(job).to.have.property('appliable');\r",
+							"        pm.expect(job).to.have.property('applicants').that.is.an('array');\r",
+							"    });\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Cookie",
+						"value": "{{recruiterToken}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "127.0.0.1:5000/jobs/recruiter/66099eefe8f11a4de63f2ef7",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"jobs",
+						"recruiter",
+						"66099eefe8f11a4de63f2ef7"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get applied jobs by user",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// Test to check that the response contains specific fields\r",
+							"pm.test(\"Response body structure is valid\", function () {\r",
+							"    var responseJSON = pm.response.json();\r",
+							"    responseJSON.forEach(function(job) {\r",
+							"        pm.expect(job).to.have.property('_id');\r",
+							"        pm.expect(job).to.have.property('jobTitle');\r",
+							"        pm.expect(job).to.have.property('description');\r",
+							"        pm.expect(job).to.have.property('recruiterName');\r",
+							"        pm.expect(job).to.have.property('location');\r",
+							"        pm.expect(job).to.have.property('tags').that.is.an('array');\r",
+							"        pm.expect(job).to.have.property('salary');\r",
+							"    });\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Cookie",
+						"value": "{{recruiterToken}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "127.0.0.1:5000/jobs/applied/6626b43eaad30c87f1f6be11",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"jobs",
+						"applied",
+						"6626b43eaad30c87f1f6be11"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Job application",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"\r",
+							"pm.test(\"Response status code is 200\", function () {\r",
+							"  pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Content-Type is application/json\", function () {\r",
+							"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"applicantID\": \"662d5d0af3e21f2d88405cac\",\r\n    \"status\": \"Applied\",\r\n    \"coverLetter\": \"asldfkjsdlfjasdlfjsdlfjasdlf\",\r\n    \"message\": \"\",\r\n    \"resume\": \"https://mdx-final-project.s3.eu-west-2.amazonaws.com/cv/1711382198726CV_MKK.pdf\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "127.0.0.1:5000/jobs/application/6609b42d5b59ff2fc1e06721",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"jobs",
+						"application",
+						"6609b42d5b59ff2fc1e06721"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Edit Job Details",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test to check for valid response body structure and values\r",
+							"var responseJSON = pm.response.json();\r",
+							"\r",
+							"pm.test(\"Response body structure is valid\", function () {\r",
+							"    pm.expect(responseJSON).to.be.an('object').that.has.all.keys(\r",
+							"        '_id', 'title', 'description', 'recruiter', 'location', 'tags', 'salary', 'rewardPoints', '__v', 'appliable', 'applicants'\r",
+							"    );\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Recruiter object structure is valid\", function () {\r",
+							"    pm.expect(responseJSON.recruiter).to.be.an('object').that.has.all.keys(\r",
+							"        'recruiterID', 'name', 'image', '_id'\r",
+							"    );\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Each applicant object has the required properties\", function () {\r",
+							"    responseJSON.applicants.forEach((applicant) => {\r",
+							"        pm.expect(applicant).to.be.an('object').that.has.all.keys(\r",
+							"            'applicantID', 'name', 'email', 'phone', 'skills', 'status', 'coverLetter', 'rewardPoints', 'resumeFile', 'resumeName', '_id'\r",
+							"        );\r",
+							"    });\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"location\" : \"London\",\r\n    \"salary\": 111\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "127.0.0.1:5000/jobs/66099f6ae8f11a4de63f2efe",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"jobs",
+						"66099f6ae8f11a4de63f2efe"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "userToken",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "recruiterToken",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
