@@ -53,7 +53,7 @@ const PostJob = () => {
                     <div className="form-group">
                         <label htmlFor="title">Job Title</label>
                         <input type="text" name="title" {...register("title", { required: true })} />
-                        {errors['title']?.type === 'required' && <p>Job Title is required</p>}
+                        {errors['title']?.type === 'required' && <p className="error">Job Title is required</p>}
                     </div>
                     <div className="form-group">
                         <label htmlFor="description">Job Description</label>

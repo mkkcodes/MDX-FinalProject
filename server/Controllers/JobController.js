@@ -96,6 +96,7 @@ exports.updateJobApplication = async (req, res) => {
         salary: job.salary,
         status: req.body.status,
     })
+    user.hearts -= 1;
     const challenge = user.challenges.find(challenge => challenge.name === 'Challenge 3')
     if (challenge.progressStatus + 1 === 3 && challenge.completionDate === null) {
         challenge.progressStatus += 1

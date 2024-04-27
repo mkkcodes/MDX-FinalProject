@@ -18,6 +18,7 @@ import RecruiterProfile from './pages/recruiter/profile.jsx'
 import Leaderboard from './pages/jobseeker/leaderboard.jsx'
 import './styles/app.scss'
 import ViewProfile from './pages/viewprofile.jsx'
+import NotFound from './pages/404.jsx'
 
 const App = () => {
 
@@ -44,6 +45,7 @@ const App = () => {
                     <Route path="jobs/:id" element={<EmploymentDetails />} />
                     <Route path="jobseeker/:id" element={<ViewProfile />} />
                 </Route>
+                <Route path="*" element={<NotFound />} /> // Add the 404 route
             </Routes>
         </>
     )

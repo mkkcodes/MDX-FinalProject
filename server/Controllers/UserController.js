@@ -139,6 +139,25 @@ exports.uploadResume = async (req, res) => {
     }
 };
 
+exports.updateHeart = async (req, res) => {
+    const user = await User.findById(req.params.id)
+    if (user) {
+        user.rewardPoints -= 10;
+        user.hearts += 1;
+        user.notifications.push({
+            title: 'Heart!',
+            message: 'You have earned a heart!',
+            notiType: 'heart',
+            date: Date.now()
+        })
+        const updatedUser = await user.save()
+        res.status(200).json(updatedUser)
+    } else {
+        res.status(404).send('User not found')
+    }
+}
+
+
 exports.deleteResume = async (req, res) => {
     const user = await User.findById(req.params.id)
     if (user) {

@@ -12,6 +12,7 @@ userRouter.post('/:id/resume', uploadPdf.single('resume'), UserController.upload
 userRouter.put('/image/:id', uploadImage.single('image'), UserController.updateUserImage);
 userRouter.put('/:id', UserController.updateUserInfo);
 userRouter.put('/notification/:id', UserController.updateNotificationStatus);
+userRouter.put('/heart/:id', UserController.updateHeart);
 
 userRouter.delete('/:id/resume/:resumeId', UserController.deleteResume);
 

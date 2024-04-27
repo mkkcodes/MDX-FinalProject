@@ -93,6 +93,23 @@ const Navigation = () => {
                         theme: "light",
                     }
                 }
+                if (noti.notiType === 'heart') {
+                    toast.success(
+                        <div>
+                            <h3>{noti.title}</h3>
+                            <p>{noti.message}</p>
+                        </div>
+                    ), {
+                        position: "top-right",
+                        autoClose: 5000,
+                        hideProgressBar: false,
+                        closeOnClick: true,
+                        pauseOnHover: true,
+                        draggable: true,
+                        progress: undefined,
+                        theme: "light",
+                    }
+                }
             })
             setNotiData(null)
         }

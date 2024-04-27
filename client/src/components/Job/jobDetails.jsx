@@ -11,6 +11,8 @@ import { UserContext } from "../../context/userContext";
 import { Close as CloseIcon } from "@mui/icons-material"
 import { PopupContext } from "../../context/popupContext";
 import { findNewNotifications } from "../../utils/newNotiFinder";
+import FavoriteIcon from '@mui/icons-material/Favorite';
+
 
 const JobDetails = ({ job, setJobDetails }) => {
     const { register, handleSubmit, formState: { errors } } = useForm()
@@ -75,38 +77,45 @@ const JobDetails = ({ job, setJobDetails }) => {
                 <>
                     {hasApplied ? <div>Already applied</div> :
                         job.appliable === false ? <div>Not appliable</div> :
-                            <form onSubmit={handleSubmit(applyJob)} className="mt-2">
-                                <h3 className="mb-1">Apply now</h3>
-                                <input type="hidden" name="applicantID" value={userData._id} {...register("applicantID")} />
-                                <input type="hidden" name="name" value={userData.name}  {...register("name")} />
-
-                                <input type="hidden" name="email" value={userData.email} {...register("email")} />
-
-                                <input type="hidden" name="status" value="Applied" {...register("status")} />
-                                <input type="hidden" name="phone" value={userData.phone} {...register("phone")} />
-                                <input type="hidden" name="skills" value={userData.skills} {...register("tags")} />
-                                <input type="hidden" name="rewardPoints" value={userData.rewardPoints} {...register("rewardPoints")} />
-                                <div className="form-group">
-                                    <label htmlFor="coverLetter">Coverletter</label>
-                                    <textarea name="coverLetter" id="coverLetter" placeholder="Write here..." cols="30" rows="10" {...register("coverLetter")}></textarea>
-                                </div>
-                                {userData.resumes.map((resume, index) => (
-                                    //TODO add onClick to redirect to PDF view
-                                    <div key={index} className="flex gap-1">
-                                        <input type="radio" name="resume" value={JSON.stringify({ resumeFile: resume.resumeFile, resumeName: resume.resumeName })} {...register("resume", { required: true })} />
-                                        <label htmlFor="resume" className={styles.resumeLabel}>
-                                            <span className={styles.cvBlock}>CV</span>
-                                            <span className={styles.cvText}>{resume.resumeName}</span>
-                                        </label>
-                                        {errors.resume?.type === 'required' && <p>Resume is required</p>}
+                            userData.hearts < 1 ? <div>Not enough hearts</div> :
+                                <form onSubmit={handleSubmit(applyJob)} className="mt-2">
+                                    <h3 className="mb-1">Apply now</h3>
+                                    <div className="flex mb-1 gap-small">
+                                        <h4>Remaining hearts</h4>
+                                        {Array.from({ length: userData.hearts }).map((_, index) => (
+                                            <FavoriteIcon key={index} color="error" />
+                                        ))}
                                     </div>
+                                    <input type="hidden" name="applicantID" value={userData._id} {...register("applicantID")} />
+                                    <input type="hidden" name="name" value={userData.name}  {...register("name")} />
 
-                                ))}
-                                {userData.resumes && userData.resumes.length > 0 ?
-                                    <button type="submit" className="btn-submit">Apply</button>
-                                    : <p>No resumes uploaded</p>}
+                                    <input type="hidden" name="email" value={userData.email} {...register("email")} />
 
-                            </form>
+                                    <input type="hidden" name="status" value="Applied" {...register("status")} />
+                                    <input type="hidden" name="phone" value={userData.phone} {...register("phone")} />
+                                    <input type="hidden" name="skills" value={userData.skills} {...register("tags")} />
+                                    <input type="hidden" name="rewardPoints" value={userData.rewardPoints} {...register("rewardPoints")} />
+                                    <div className="form-group">
+                                        <label htmlFor="coverLetter">Coverletter</label>
+                                        <textarea name="coverLetter" id="coverLetter" placeholder="Write here..." cols="30" rows="10" {...register("coverLetter")}></textarea>
+                                    </div>
+                                    {userData.resumes.map((resume, index) => (
+                                        //TODO add onClick to redirect to PDF view
+                                        <div key={index} className="flex gap-1">
+                                            <input type="radio" name="resume" value={JSON.stringify({ resumeFile: resume.resumeFile, resumeName: resume.resumeName })} {...register("resume", { required: true })} />
+                                            <label htmlFor="resume" className={styles.resumeLabel}>
+                                                <span className={styles.cvBlock}>CV</span>
+                                                <span className={styles.cvText}>{resume.resumeName}</span>
+                                            </label>
+                                            {errors.resume?.type === 'required' && <p>Resume is required</p>}
+                                        </div>
+
+                                    ))}
+                                    {userData.resumes && userData.resumes.length > 0 ?
+                                        <button type="submit" className="btn-submit">Apply</button>
+                                        : <p>No resumes uploaded</p>}
+
+                                </form>
 
                     }
                 </>

@@ -87,6 +87,10 @@ const userSchema = new mongoose.Schema({
         type: Number,
         default: 0
     },
+    hearts: {
+        type: Number,
+        default: 3
+    },
     appliedJobs: [appliedJobsSchema],
     challenges: [challengeSchema],
     badges: [badgeSchema],

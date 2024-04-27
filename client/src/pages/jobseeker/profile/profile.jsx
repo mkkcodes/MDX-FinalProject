@@ -8,6 +8,9 @@ import styles from './profile.module.scss';
 import Stats from "../../../components/Stats/Stats";
 import { PopupContext } from "../../../context/popupContext";
 import { findNewNotifications } from "../../../utils/newNotiFinder";
+import FavoriteIcon from '@mui/icons-material/Favorite';
+import { toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 const Profile = () => {
     const { user } = useAuth()
@@ -40,7 +43,8 @@ const Profile = () => {
         await axios.post(`http://localhost:5000/users/${user}/resume`, formData, {
             headers: {
                 'Content-Type': 'multipart/form-data'
-            }
+            },
+            withCredentials: true
         }).then((res) => {
             const newNotifications = findNewNotifications(userData.notifications, res.data.notifications);
             setUserData(res.data)
@@ -54,7 +58,7 @@ const Profile = () => {
     }
 
     const deleteResume = async (resumeId) => {
-        await axios.delete(`http://localhost:5000/users/${user}/resume/${resumeId}`)
+        await axios.delete(`http://localhost:5000/users/${user}/resume/${resumeId}`, { withCredentials: true })
             .then((res) => {
                 setUserData(res.data)
             }).catch((error) => {
@@ -63,7 +67,7 @@ const Profile = () => {
     }
 
     const updateUser = async (data) => {
-        await axios.put(`http://localhost:5000/users/${user}`, data)
+        await axios.put(`http://localhost:5000/users/${user}`, data, { withCredentials: true })
             .then((res) => {
                 setUserData(res.data)
                 setIsEdit(false)
@@ -78,7 +82,8 @@ const Profile = () => {
         await axios.put(`http://localhost:5000/users/image/${user}`, formData, {
             headers: {
                 'Content-Type': 'multipart/form-data'
-            }
+            },
+            withCredentials: true
         }).then((res) => {
             const newNotifications = findNewNotifications(userData.notifications, res.data.notifications);
             setUserData(res.data)
@@ -88,6 +93,44 @@ const Profile = () => {
         }).catch((error) => {
             console.error(error)
         })
+    }
+
+    const buyHeart = async () => {
+        if (userData.hearts >= 5) {
+            return toast.error('You have reached the maximum number of hearts you can buy!', {
+                position: "top-right",
+                autoClose: 5000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                theme: "light",
+            });
+        }
+        if (userData.rewardPoints < 7) {
+            return toast.error('You do not have enough reward points to buy hearts!', {
+                position: "top-right",
+                autoClose: 5000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                theme: "light",
+            });
+        }
+
+
+        await axios.put(`http://localhost:5000/users/heart/${user}`, {}, { withCredentials: true })
+            .then((res) => {
+                const newNotifications = findNewNotifications(userData.notifications, res.data.notifications);
+                setUserData(res.data)
+                setNotiData(newNotifications.length > 0 && newNotifications)
+                setIsPopup(true)
+            }).catch((error) => {
+                console.error(error)
+            })
     }
     return (
         <>
@@ -163,13 +206,23 @@ const Profile = () => {
                                     <img src={userData.image} alt="profile" className={styles.image} />
                                 </div>
                                 <h1 className="flex justify-center mt-1">{userData.name}</h1>
+                                <div className="flex justify-center gap-small">
+                                    {Array.from({ length: userData.hearts }).map((_, index) => (
+                                        <FavoriteIcon key={index} color="error" />
+                                    ))}
+                                </div>
                                 <div className={styles.infoItems}>
-                                    <p>Email</p>
+                                    <h4>Email</h4>
                                     <p> {userData.email}</p>
                                 </div>
                                 <div className={styles.infoItems}>
-                                    <p>Phone </p>
+                                    <h4>Phone </h4>
                                     <p> {userData.phone}</p>
+                                </div>
+                                <div className={styles.infoItems}>
+                                    <h4>Reward Points</h4>
+                                    <p> {userData.rewardPoints}</p>
+                                    <button onClick={buyHeart}>Buy Hearts</button>
                                 </div>
                                 <div className={styles.skillItem}>
                                     <h3>Skills</h3>
@@ -213,6 +266,7 @@ const Profile = () => {
                                 <button onClick={() => setIsEdit(true)} className="btn-submit mt-1">Edit</button>
                             </div>
                             {userData.badges && <Stats userData={userData} />}
+
                         </div>
                     )}
                 </div >
