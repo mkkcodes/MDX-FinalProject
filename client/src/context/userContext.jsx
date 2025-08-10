@@ -6,7 +6,7 @@ export const UserContext = createContext()
 
 export const UserContextProvider = ({ children }) => {
     const { user } = useAuth()
-    const { data, loading, error } = useFetch(`http://localhost:5000/users/${user}`)
+    const { data, loading, error } = useFetch(`http://localhost:8000/users/${user}`)
     const [userData, setUserData] = useState({})
 
     useEffect(() => {

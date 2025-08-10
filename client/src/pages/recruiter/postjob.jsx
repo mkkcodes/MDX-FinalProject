@@ -28,7 +28,7 @@ const PostJob = () => {
     const navigate = useNavigate()
 
     const onSubmit = async (data) => {
-        await axios.post('http://localhost:5000/jobs', {
+        await axios.post('http://localhost:8000/jobs', {
             title: data.title,
             description: data.description,
             recruiterID: data.recruiterId,

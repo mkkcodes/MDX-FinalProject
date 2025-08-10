@@ -7,7 +7,7 @@ import styles from './recruiter.module.scss'
 
 const RHome = () => {
     const { user } = useAuth()
-    const { data, loading, error } = useFetch('http://localhost:5000/recruiters/statistics/' + user)
+    const { data, loading, error } = useFetch('http://localhost:8000/recruiters/statistics/' + user)
     const [recruiterData, setRecruiterData] = useState()
 
     useEffect(() => {

@@ -8,7 +8,7 @@ const ApplicantDetails = ({ jobID, applicantDetails, setJob, applicantEdit, setA
 
     const updateStatus = async (data) => {
         console.log(applicantDetails);
-        await axios.put('http://localhost:5000/jobs/status/' + jobID, {
+        await axios.put('http://localhost:8000/jobs/status/' + jobID, {
             applicantID: data.applicantID,
             status: data.status,
             message: data.message

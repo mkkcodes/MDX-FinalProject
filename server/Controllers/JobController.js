@@ -98,7 +98,7 @@ exports.updateJobApplication = async (req, res) => {
     })
     user.hearts -= 1;
     const challenge = user.challenges.find(challenge => challenge.name === 'Challenge 3')
-    if (challenge.progressStatus + 1 === 3 && challenge.completionDate === null) {
+    if (challenge.progressStatus + 1 === 3) {
         challenge.progressStatus += 1
         const badge = challenge.rewardBadgeID
         const badgeData = await Badge.findById(badge)
@@ -114,17 +114,17 @@ exports.updateJobApplication = async (req, res) => {
             {
                 title: 'Challenge 3 Completed!',
                 message: 'You have applied for 3 jobs and earned a badge!',
-                type: 'challenge success',
+                notiType: 'challenge success',
                 date: Date.now()
             },
             {
                 title: 'Reward Points!',
                 message: 'You have earned 10 reward points for completing a challenge!',
-                type: 'reward points',
+                notiType: 'reward points',
                 date: Date.now()
             }
         )
-    } else {
+    } else if (challenge.progressStatus + 1 < 3) {
         challenge.progressStatus += 1
     }
 

@@ -24,7 +24,7 @@ const EmploymentDetails = () => {
     const jobID = location.state.job._id
     useEffect(() => {
         const fetchJob = async () => {
-            await axios.get('http://localhost:5000/jobs/' + jobID)
+            await axios.get('http://localhost:8000/jobs/' + jobID)
                 .then((response) => {
                     setJob(response.data)
                     reset({

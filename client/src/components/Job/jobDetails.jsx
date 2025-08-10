@@ -27,7 +27,7 @@ const JobDetails = ({ job, setJobDetails }) => {
 
     const applyJob = async (data) => {
         let resumeData = JSON.parse(data.resume);
-        await axios.put('http://localhost:5000/jobs/application/' + job._id, {
+        await axios.put('http://localhost:8000/jobs/application/' + job._id, {
             applicantID: data.applicantID,
             name: data.name,
             email: data.email,

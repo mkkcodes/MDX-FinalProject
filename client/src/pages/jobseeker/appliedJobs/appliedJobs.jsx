@@ -8,7 +8,7 @@ import CloseIcon from '@mui/icons-material/Close';
 
 const AppliedJobs = () => {
     const { user } = useAuth()
-    const { data, loading, error } = useFetch('http://localhost:5000/jobs/applied/' + user)
+    const { data, loading, error } = useFetch('http://localhost:8000/jobs/applied/' + user)
     const [detail, setDetail] = useState(null)
 
     const showJobDetails = (job) => {

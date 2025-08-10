@@ -31,7 +31,7 @@ const Navigation = () => {
     const handleClick = async () => {
         setIsNotiOpen(!isNotiOpen)
         if (numberOfNotOpened === 0) return
-        await axios.put('http://localhost:5000/users/notification/' + userData._id, {}, { withCredentials: true })
+        await axios.put('http://localhost:8000/users/notification/' + userData._id, {}, { withCredentials: true })
             .then(res => {
                 setUserData(res.data)
             }).catch(err => {
@@ -50,7 +50,7 @@ const Navigation = () => {
                     </div>
                         , {
                             position: "top-right",
-                            autoClose: 5000,
+                            autoClose: 8000,
                             hideProgressBar: false,
                             closeOnClick: true,
                             pauseOnHover: true,
@@ -67,7 +67,7 @@ const Navigation = () => {
                         </div>
                     ), {
                         position: "top-right",
-                        autoClose: 5000,
+                        autoClose: 8000,
                         hideProgressBar: false,
                         closeOnClick: true,
                         pauseOnHover: true,
@@ -84,7 +84,7 @@ const Navigation = () => {
                         </div>
                     ), {
                         position: "top-right",
-                        autoClose: 5000,
+                        autoClose: 8000,
                         hideProgressBar: false,
                         closeOnClick: true,
                         pauseOnHover: true,
@@ -101,7 +101,7 @@ const Navigation = () => {
                         </div>
                     ), {
                         position: "top-right",
-                        autoClose: 5000,
+                        autoClose: 8000,
                         hideProgressBar: false,
                         closeOnClick: true,
                         pauseOnHover: true,

@@ -21,7 +21,7 @@ export const AuthContextProvider = ({ children }) => {
     }, [userType, isAuthenticated])
 
     const checkAuthenticatedUser = async () => {
-        await axios.get('http://localhost:5000/user/checkSession', { withCredentials: true }
+        await axios.get('http://localhost:8000/user/checkSession', { withCredentials: true }
         ).then((response) => {
             if (response.status === 200) {
                 setUserType(response.data.type)
@@ -39,7 +39,7 @@ export const AuthContextProvider = ({ children }) => {
     }
 
     const checkAuthenticatedRecruiter = async () => {
-        await axios.get('http://localhost:5000/recruiter/checkSession', { withCredentials: true }
+        await axios.get('http://localhost:8000/recruiter/checkSession', { withCredentials: true }
         ).then((response) => {
             if (response.status === 200) {
                 setUserType(response.data.type)
@@ -58,7 +58,7 @@ export const AuthContextProvider = ({ children }) => {
 
     const login = useCallback(async (e, email, password) => {
         e.preventDefault();
-        await axios.post('http://localhost:5000/user/login', {
+        await axios.post('http://localhost:8000/user/login', {
             email: email,
             password: password
         }, { withCredentials: true }
@@ -78,7 +78,7 @@ export const AuthContextProvider = ({ children }) => {
     }, [setUserType, setIsAuthenticated, setUser, navigate]);
 
     const registerJobSeeker = useCallback(async (data) => {
-        await axios.post('http://localhost:5000/user/register', {
+        await axios.post('http://localhost:8000/user/register', {
             name: data.name,
             email: data.email,
             password: data.password
@@ -100,7 +100,7 @@ export const AuthContextProvider = ({ children }) => {
 
     const logout = useCallback(async () => {
         // e.preventDefault()
-        const res = await axios.post('http://localhost:5000/user/logout')
+        const res = await axios.post('http://localhost:8000/user/logout')
         if (res.status === 200) {
             setIsAuthenticated(false)
             setUserType('')
@@ -111,7 +111,7 @@ export const AuthContextProvider = ({ children }) => {
 
     const loginRecruiter = useCallback(async (e, email, password) => {
         e.preventDefault()
-        await axios.post('http://localhost:5000/recruiter/login', {
+        await axios.post('http://localhost:8000/recruiter/login', {
             email: email,
             password: password
         }, { withCredentials: true }
@@ -132,7 +132,7 @@ export const AuthContextProvider = ({ children }) => {
 
     const registerRecruiter = useCallback(async (data) => {
         // e.preventDefault()
-        await axios.post('http://localhost:5000/recruiter/register', {
+        await axios.post('http://localhost:8000/recruiter/register', {
             name: data.name,
             email: data.email,
             password: data.password
@@ -154,7 +154,7 @@ export const AuthContextProvider = ({ children }) => {
 
     const logoutRecruiter = useCallback(async () => {
         // e.preventDefault()
-        const res = await axios.post('http://localhost:5000/recruiter/logout')
+        const res = await axios.post('http://localhost:8000/recruiter/logout')
         if (res.status === 200) {
             setIsAuthenticated(false)
             setUserType('')

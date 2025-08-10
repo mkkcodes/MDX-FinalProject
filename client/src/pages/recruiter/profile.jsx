@@ -8,7 +8,7 @@ import styles from './recruiter.module.scss';
 
 const RecruiterProfile = () => {
     const { user } = useAuth()
-    const { data, loading, error } = useFetch(`http://localhost:5000/recruiters/${user}`)
+    const { data, loading, error } = useFetch(`http://localhost:8000/recruiters/${user}`)
     const [recruiterData, setRecruiterData] = useState()
     const { register, handleSubmit, formState: { errors }, reset } = useForm()
     const { register: register1, handleSubmit: handleSubmit1, formState: { errors: error1 }, reset: reset1 } = useForm()
@@ -22,7 +22,7 @@ const RecruiterProfile = () => {
     }, [data])
 
     const editRecruiter = async (data) => {
-        await axios.put(`http://localhost:5000/recruiters/${user}`, data)
+        await axios.put(`http://localhost:8000/recruiters/${user}`, data)
             .then((res) => {
                 setRecruiterData(res.data)
                 setIsEdit(false)
@@ -34,7 +34,7 @@ const RecruiterProfile = () => {
     const changeImage = async (data) => {
         const formData = new FormData()
         formData.append('image', data.image[0])
-        await axios.put(`http://localhost:5000/recruiters/image/${user}`, formData, {
+        await axios.put(`http://localhost:8000/recruiters/image/${user}`, formData, {
             headers: {
                 'Content-Type': 'multipart/form-data'
             }

@@ -15,7 +15,7 @@ export const JobContextProvider = ({ children }) => {
 
     useEffect(() => {
         const fetchJobs = async () => {
-            await axios.get('http://localhost:5000/jobs/recruiter/' + user)
+            await axios.get('http://localhost:8000/jobs/recruiter/' + user)
                 .then((response) => {
                     setJobs(response.data)
                     setLoading(false)

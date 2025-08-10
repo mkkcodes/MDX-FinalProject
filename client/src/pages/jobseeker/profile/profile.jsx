@@ -40,7 +40,7 @@ const Profile = () => {
     const uploadResume = async (data) => {
         const formData = new FormData()
         formData.append('resume', data.resume[0])
-        await axios.post(`http://localhost:5000/users/${user}/resume`, formData, {
+        await axios.post(`http://localhost:8000/users/${user}/resume`, formData, {
             headers: {
                 'Content-Type': 'multipart/form-data'
             },
@@ -58,7 +58,7 @@ const Profile = () => {
     }
 
     const deleteResume = async (resumeId) => {
-        await axios.delete(`http://localhost:5000/users/${user}/resume/${resumeId}`, { withCredentials: true })
+        await axios.delete(`http://localhost:8000/users/${user}/resume/${resumeId}`, { withCredentials: true })
             .then((res) => {
                 setUserData(res.data)
             }).catch((error) => {
@@ -67,7 +67,7 @@ const Profile = () => {
     }
 
     const updateUser = async (data) => {
-        await axios.put(`http://localhost:5000/users/${user}`, data, { withCredentials: true })
+        await axios.put(`http://localhost:8000/users/${user}`, data, { withCredentials: true })
             .then((res) => {
                 setUserData(res.data)
                 setIsEdit(false)
@@ -79,7 +79,7 @@ const Profile = () => {
     const updateProfileImage = async (data) => {
         const formData = new FormData()
         formData.append('image', data.image[0])
-        await axios.put(`http://localhost:5000/users/image/${user}`, formData, {
+        await axios.put(`http://localhost:8000/users/image/${user}`, formData, {
             headers: {
                 'Content-Type': 'multipart/form-data'
             },
@@ -99,7 +99,7 @@ const Profile = () => {
         if (userData.hearts >= 5) {
             return toast.error('You have reached the maximum number of hearts you can buy!', {
                 position: "top-right",
-                autoClose: 5000,
+                autoClose: 8000,
                 hideProgressBar: false,
                 closeOnClick: true,
                 pauseOnHover: true,
@@ -111,7 +111,7 @@ const Profile = () => {
         if (userData.rewardPoints < 7) {
             return toast.error('You do not have enough reward points to buy hearts!', {
                 position: "top-right",
-                autoClose: 5000,
+                autoClose: 8000,
                 hideProgressBar: false,
                 closeOnClick: true,
                 pauseOnHover: true,
@@ -122,7 +122,7 @@ const Profile = () => {
         }
 
 
-        await axios.put(`http://localhost:5000/users/heart/${user}`, {}, { withCredentials: true })
+        await axios.put(`http://localhost:8000/users/heart/${user}`, {}, { withCredentials: true })
             .then((res) => {
                 const newNotifications = findNewNotifications(userData.notifications, res.data.notifications);
                 setUserData(res.data)

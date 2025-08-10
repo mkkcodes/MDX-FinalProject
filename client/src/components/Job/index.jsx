@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import JobDetails from "./jobDetails";
 import styles from './jobs.module.scss'
 const Jobs = () => {
-    const { data, loading, error } = useFetch('http://localhost:5000/jobs');
+    const { data, loading, error } = useFetch('http://localhost:8000/jobs');
     const [jobs, setJobs] = useState([])
     const [searchValue, setSearchValue] = useState('')
     const [jobDetails, setJobDetails] = useState(null)

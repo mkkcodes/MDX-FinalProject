@@ -4,7 +4,7 @@ import Navigation from "../../components/Navigation/jobseeker"
 import styles from './jobseeker.module.scss'
 
 const Leaderboard = () => {
-    const { data, loading, error } = useFetch('http://localhost:5000/users/leaderboard')
+    const { data, loading, error } = useFetch('http://localhost:8000/users/leaderboard')
     const [leaderboardData, setLeaderboardData] = useState()
     useEffect(() => {
         if (data) {
